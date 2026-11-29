@@ -1,0 +1,39 @@
+{
+  "label": "2026-10-31 ~ 2026-11-29",
+  "date": "2026-10-31 ~ 2026-11-29",
+  "generated_at": "2026-11-29T16:37:07",
+  "count": 2,
+  "papers": [
+    {
+      "paper_id": "20261031-20261129/2611.05540v1-proofstudio-five-proof-assistants-in-the-browser",
+      "section": "quick",
+      "title_en": "ProofStudio: Five Proof Assistants in the Browser",
+      "authors": "Yutaka Nagashima",
+      "date": "2026-11-03",
+      "pdf": "https://arxiv.org/pdf/2611.05540v1",
+      "score": "9.0",
+      "evidence": "浏览器内集成 Isabelle/HOL、Lean、Rocq 等五款证明助手以支持形式规范与推理教育",
+      "tldr": "成熟证明助手安装繁琐、学习曲线陡峭，阻碍形式规范与推理教育进入课堂，而证明自动化并不能免除用户判断形式陈述是否贴合原意的责任。作者提出 ProofStudio，一个浏览器端环境，集成 Isabelle/HOL、Lean、Rocq、HOL4 与 HOL Light 五套系统，配以示例工程、预配置证明搜索与上下文 AI 辅助。用户无需本地安装即可跨系统探索形式规范与证明并查看各证明器原生反馈，为中学与本科阶段的交互式定理证明教学提供了低门槛平台。",
+      "tags": "query:lme",
+      "abstract_en": "Recent advances in AI-assisted proof automation are extending the use of proof assistants in software verification and mathematics. However, greater proof automation does not remove users' responsibility to assess whether formal statements capture their intended requirements, making education in formal specification and reasoning essential. To lower the installation and learning barriers associated with mature proof assistants, we present ProofStudio, a browser-based environment integrating Isabelle/HOL, Lean, Rocq, HOL4, and HOL Light with corresponding worked examples, preconfigured proof search, and contextual AI assistance. With ProofStudio, users can explore formal specifications and proofs across five systems without local installation, inspecting native prover feedback and experimenting with automation through a common interface.",
+      "source": "arxiv",
+      "selection_source": "fresh_fetch"
+    },
+    {
+      "paper_id": "20261031-20261129/2611.26272v1-paper2lean-agentic-autoformalization-of-mathematical-research-papers-at-scale",
+      "section": "quick",
+      "title_en": "Paper2Lean: Agentic Autoformalization of Mathematical Research Papers at Scale",
+      "authors": "Yifan Bai, Yantao Li, Jian Yu, Jingwei Liang",
+      "date": "2026-11-19",
+      "pdf": "https://arxiv.org/pdf/2611.26272v1",
+      "score": "8.0",
+      "evidence": "论文自动形式化为Lean项目",
+      "tldr": "现有自动形式化多停留于孤立定理翻译，难以保证论文级语义忠实与全局一致。本文提出Paper2Lean端到端智能体框架，抽取数学内容为依赖图，并协调陈述形式化、语义检查修复、证明构建与项目整合等专用智能体。在20篇数学优化论文上生成的Lean项目全部成功编译。该工作推动了大规模论文级自动形式化的可行性。",
+      "tags": "query:lme",
+      "abstract_en": "Formalizing a mathematical research paper requires more than translating isolated theorems: statements and proofs must remain semantically faithful to the source and globally consistent across long-range dependencies. We introduce Paper2Lean, an end-to-end agentic framework that converts mathematical research papers into integrated Lean projects. The framework extracts mathematical content into a dependency graph and coordinates specialized agents for statement formalization, semantic checking and repair, proof construction, and project integration. We evaluate Paper2Lean on 20 mathematical optimization research papers, using mathlib and a shared library of supporting results. All 20 automatically generated projects compile successfully without proof placeholders. Following human review and semantic repair, we introduce OptPaper-20, a corpus of 20 corrected paper-level formalizations comprising 494 Lean files and 110,910 lines of Lean code. All released projects pass clean builds, with no unresolved discrepancies identified in the audit. These results demonstrate the feasibility of agentic paper-level formalization while highlighting semantic fidelity as a central challenge beyond proof verification. The source code and dataset are publicly available at https://github.com/TTony2019/OptPaper",
+      "source": "arxiv",
+      "selection_source": "fresh_fetch"
+    }
+  ],
+  "errors": []
+}
