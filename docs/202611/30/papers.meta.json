@@ -1,0 +1,69 @@
+{
+  "label": "2026-11-30",
+  "date": "2026-11-30",
+  "generated_at": "2026-11-30T00:43:18",
+  "count": 4,
+  "papers": [
+    {
+      "paper_id": "202611/30/2611.31571v1-safe-autoformalization-sufficiency-and-necessity-with-entailment-graphs",
+      "section": "deep",
+      "title_en": "Safe Autoformalization: Sufficiency and Necessity with Entailment Graphs",
+      "authors": "Umut A. Acar, Eli Goldweber",
+      "date": "2026-11-23",
+      "pdf": "https://arxiv.org/pdf/2611.31571v1",
+      "score": "9.0",
+      "evidence": "大模型结合求解器认证的自然语言到形式逻辑自动形式化",
+      "tldr": "自动形式化需要把自然语言数学命题翻译成公式，但大语言模型的概率输出不提供任何形式保证，错误公式可能误导下游推理。作者提出安全自动形式化方法：先用大模型生成候选公式，再构建蕴含图并按逻辑强度排序，每条边的充分与必要关系由求解器判定。这样在给定语境下可只认证单侧的逻辑充分性或必要性，使公式能够被安全执行或安全依赖。该框架为教育等对可靠性要求高的场景中可信地使用大模型形式化提供了保障。",
+      "tags": "query:lme",
+      "abstract_en": "Autoformalization translates a natural-language statement into a formula that captures its intent, which depends on the statement's context: the background that disambiguates it. LLMs make autoformalization practical, but their probabilistic output carries no formal guarantees. We propose techniques for safe autoformalization that certify one-sided logical adequacy: a formula sufficient for the intent is safe to enforce, and a formula necessary for it is safe to rely on. We use LLMs to generate candidate formulas and order them by logical strength in an Entailment Graph (EG), an ordering a solver decides. Each edge carries a residual and a co-residual, the two adjoints of the entailment order, all fixed by the candidate pool alone. In a context, two searches return the sufficient frontier, the weakest candidates that entail the statement, and the necessary frontier, the strongest candidates the statement entails; each step is one local check against an edge's residual or co-residual. The frontiers bracket the statement and yield the ambiguity residue, which holds exactly of the situations the candidates certify neither as satisfying nor as violating it; the statement is ambiguous precisely when the residue is satisfiable. For natural-language statements and contexts, an LLM entailment oracle decides the checks; it is sound if it accepts only checks that hold, and complete if it accepts every check that holds. We prove that a sound oracle makes the search safe regardless of pool quality, and that a complete one makes the frontiers tight. On security-critical AWS properties, EGs are safe in all 20 cases of an expert-adjudicated study, where majority vote over equivalence clusters and Universal Self-Consistency are unsafe in 25% and 10%. An ablation with the same oracle but no graph is unsafe in 25% and rejects every candidate in another 30%. We machine-checked our proofs in Lean.",
+      "source": "arxiv",
+      "selection_source": "fresh_fetch"
+    },
+    {
+      "paper_id": "202611/30/2611.28819v1-improving-semantic-equivalence-in-research-level-math-formalization",
+      "section": "deep",
+      "title_en": "Improving semantic equivalence in research-level math formalization",
+      "authors": "Ayush Khaitan, Liam Fowl, Tomàs Ortega, Alex Kontorovich, Sanjeev Arora",
+      "date": "2026-11-21",
+      "pdf": "https://arxiv.org/pdf/2611.28819v1",
+      "score": "8.0",
+      "evidence": "自然语言数学到Lean自动形式化与语义等价",
+      "tldr": "该文指出自然语言数学论文与Lean形式化之间并非逐字对应，形式化常需调整定义、强化假设和补充引理。作者从832个Lean项目收集4076个经审核的差异样本，并据此评估模型在真实大型项目中编写Lean的能力。实验关注模型能否在含数万行代码的项目中写出忠实Lean代码，并检验差异训练是否提升表现。该工作把语义等价差异转化为可学习对象，有助于提升自动形式化的可靠性。",
+      "tags": "query:lme",
+      "abstract_en": "Formalizing mathematics in Lean is never a word-for-word translation of a paper: a Lean formalization changes definitions, strengthens hypotheses, splits arguments, and adds lemmas the paper never mentions. It stands to reason that a model that is good at autoformalization must be a good predictor of how a natural language source must differ from its faithful Lean formalization. With that in mind, we collect 4{,}076 audited examples of such changes from 832 Lean projects that formalize research-level mathematics, and use them to ask a practical question: how well can a model \\emph{write} Lean inside a real research-level project that may contain tens of thousands of lines of code, and does training on discrepancies between natural language sources and their faithful Lean formalizations help? Our training set consists of 3{,}431 tasks from 141 repositories, and the test set consists of 645 tasks from the remaining 27 repositories. Training on in-project Lean nearly doubles complete proofs ($11\\% \\to 20\\%$) and raises the share of statements in gold agreement with the project's own formalization by nearly a third ($30\\%$ to $39\\%$). The gain comes from the pairs themselves: an adapter trained only to predict how the Lean will differ, or a model told the difference in advance, barely helps. Training on where formalizations depart from their sources is thus an effective way of improving semantic equivalence in research-level formalization.",
+      "source": "arxiv",
+      "selection_source": "fresh_fetch"
+    },
+    {
+      "paper_id": "202611/30/2611.33078v1-fol-proof-verifying-llm-text-to-logic-translations-via-deterministic-semantics",
+      "section": "deep",
+      "title_en": "FOL-Proof: Verifying LLM Text-to-Logic Translations via Deterministic Semantics",
+      "authors": "Yisrael Clark, Guy Katz",
+      "date": "2026-11-24",
+      "pdf": "https://arxiv.org/pdf/2611.33078v1",
+      "score": "8.0",
+      "evidence": "用 SMT 等价性检验验证大模型自然语言到一阶逻辑的翻译",
+      "tldr": "大语言模型越来越多地被用于把自然语言陈述翻译成一阶逻辑以增强推理，但模型容易出错，语义不忠实的公式会污染下游推理。作者提出 FOL-Proof 语义防火墙：先用英语资源语法和最小递归语义等工具确定性地生成一组候选译文，再用 SMT 求解器检验大模型输出与各候选解读是否逻辑等价。只有等价的译文才被接受，否则被拒绝。该流程为文本到逻辑的自动形式化提供了可验证的质量控制，可支撑教育等对可靠性要求高的应用。",
+      "tags": "query:lme",
+      "abstract_en": "Large Language Models (LLMs) are increasingly used to translate natural-language statements into first-order logic (FOL) to improve reasoning. However, LLMs are prone to errors, and so a semantically unfaithful FOL formula could corrupt downstream reasoning. We present FOL-Proof, a semantic firewall pipeline that validates LLM-generated FOL translations against independently derived linguistic interpretations. FOL-Proof operates by deterministically obtaining a pool of candidate translations via semantic analysis tools, such as the English Resource Grammar and Minimal Recursion Semantics; then applying an SMT solver to check each derived reading for logical equivalence to the LLM-generated formula. If the translation is faithful it is accepted; otherwise, it is rejected, or optionally repaired via repeated invocations to the LLM. The procedure is conservative: incomplete search, unsupported constructions, or inconclusive checks yield abstention rather than false rejection. We evaluated FOL-Proof on established benchmarks (ProofWriter, RuleTaker and PrOntoQA), and also on a new adversarial benchmark (LongFaithCheck). Our experiments show that FOL-Proof attains near perfect selective accuracy, while direct LLM judges and round-trip baselines show substantially worse performance.",
+      "source": "arxiv",
+      "selection_source": "fresh_fetch"
+    },
+    {
+      "paper_id": "202611/30/2611.30361v1-leanreviewbench-semantic-alignment-review-in-mathematical-lean-projects",
+      "section": "quick",
+      "title_en": "LeanReviewBench: Semantic Alignment Review in Mathematical Lean Projects",
+      "authors": "Ruichen Qiu, Hao Shen, Lihong Zhi, Xiao-Shan Gao",
+      "date": "2026-11-23",
+      "pdf": "https://arxiv.org/pdf/2611.30361v1",
+      "score": "6.0",
+      "evidence": "审查非形式数学陈述与形式Lean声明对齐的基准",
+      "tldr": "该文指出Lean只能保证证明建立了其形式命题，却无法判断该命题是否忠实于非形式数学来源，项目级形式化尤其依赖分散的定义与约束。作者构建LeanReviewBench，从18个真实Lean项目采集197条带版本的输入，每条把非形式目标绑定到形式声明及依赖上下文，并给出87条对齐与110条错位的参考判断。该基准为自动形式化的语义保真审查提供了可评测的数据与任务框架。",
+      "tags": "query:lme",
+      "abstract_en": "Lean verifies that a proof establishes its formal proposition, but whether that proposition preserves the mathematical content of an informal source requires separate review. In project-scale formalizations, this correspondence can depend on definitions and constraints distributed across many declarations. We introduce LeanReviewBench, a benchmark for project-level semantic alignment review containing 197 versioned inputs collected from 18 real Lean projects, with 87 aligned and 110 misaligned reference judgments. Each input binds an informal mathematical target to selected formal declarations and an extracted dependency context. Construction combines development-history discovery, independent target binding, reconstruction under a common Lean environment, and Astra annotation with human review of uncertain cases. The collection spans diverse mathematical domains and includes 69 historical pairs. We evaluate six language models with Direct and ReForm prompts on all 197 inputs against final human-reviewed reference labels. GPT-6.1 Sol with Direct prompting achieves the highest reported accuracy of 0.827 and misalignment-detection F1 of 0.844; the effects of prompting vary across models. LeanReviewBench provides a testbed for reviewing semantic correspondence in existing mathematical formalization projects. LeanReviewBench is available at https://github.com/MechMath/LeanReviewBench.",
+      "source": "arxiv",
+      "selection_source": "fresh_fetch"
+    }
+  ],
+  "errors": []
+}
