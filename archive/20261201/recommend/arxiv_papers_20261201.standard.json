@@ -1,0 +1,110 @@
+{
+  "mode": "standard",
+  "generated_at": "2026-12-01T09:21:34.866264+00:00",
+  "stats": {
+    "mode": "standard",
+    "tag_count": 1,
+    "deep_divecandidates": 0,
+    "deep_cap": 6,
+    "deep_selected": 0,
+    "quick_candidates": 2,
+    "quick_skim_target": 11,
+    "quick_selected": 2
+  },
+  "deep_dive": [],
+  "quick_skim": [
+    {
+      "id": "2611.31033v1",
+      "source": "arxiv",
+      "title": "AI-Assisted Auto-formalization for Trustworthy Scientific Computing: Case Studies and Lessons Learned",
+      "abstract": "Agentic AI tools have recently had success in mathematical reasoning. Both general purpose coding agents such as Claude Code and Codex, and specialized mathematics agents such as Aristotle, have been used for formalizing mathematical problems such as Fermat's last theorem, Erdős problems and several IMO level math problems. However, much of these efforts are concentrated in the pure mathematics domain, which benefits from relatively self-contained theorem statements, fixed mathematical representation and extensive support in existing formal libraries. Applied mathematics, on the other hand, presents additional challenges because the source may describe a computational procedure or modeling transformation rather than a declarative theorem. In this work, we present a systematic study of AI-assisted auto-formalization for scientific computing (SC), a domain in applied mathematics central to U.S. Department of Energy applications. Through case studies spanning hierarchical abstraction layers in SC software stack, we evaluate not only whether AI agents can complete numerical proofs, but also where and why they fail across the stack. Our primary contribution is a cross-layer taxonomy of failure modes and an analysis of the form of expert feedback required at each layer to recover mathematical soundness. From these observations, we derive a workflow for recurring proof patterns and practical guidance for using AI agents while preserving mathematical soundness. Our results characterize both the practical value and the current limitations of AI-assisted formalization for trustworthy scientific computing.",
+      "authors": [
+        "Mohit Tekriwal",
+        "Het Mankad",
+        "Naifeng Zhang",
+        "Keita Teranishi",
+        "Sahil Bhola",
+        "Daisuke Uchida",
+        "Jean-Baptiste Jeannin",
+        "Franz Franchetti",
+        "Karthik Duraisamy",
+        "Jeffrey Vetter",
+        "Yohann Dudouit"
+      ],
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "cs.MS",
+        "math.NA"
+      ],
+      "published": "2026-11-23T17:08:36+00:00",
+      "link": "https://arxiv.org/pdf/2611.31033v1",
+      "tags": [
+        "keyword:lme",
+        "query:lme"
+      ],
+      "llm_score": 6.0,
+      "llm_evidence_en": "AI-assisted auto-formalization of applied mathematics with agentic tools",
+      "llm_evidence_cn": "利用智能体工具对应用数学问题进行AI辅助自动形式化",
+      "llm_evidence": "利用智能体工具对应用数学问题进行AI辅助自动形式化",
+      "canonical_evidence": "利用智能体工具对应用数学问题进行AI辅助自动形式化",
+      "llm_tldr_en": "Agentic AI can formalize pure math problems, but applied mathematics is harder because sources describe procedures and modeling transformations. This paper reports case studies and lessons for AI-assisted auto-formalization in trustworthy scientific computing.",
+      "llm_tldr_cn": "现有智能体式AI在纯数学问题形式化上已有进展，但应用数学因源材料常描述计算流程或建模变换而更难自动形式化。本文通过案例研究总结AI辅助自动形式化的流程、挑战与经验，面向可信科学计算讨论如何衔接自然语言描述与形式化验证。其贡献在于把自动形式化从纯数学定理拓展到应用数学与科学计算场景，并为后续教育应用提供方法参考。",
+      "llm_tldr": "现有智能体式AI在纯数学问题形式化上已有进展，但应用数学因源材料常描述计算流程或建模变换而更难自动形式化。本文通过案例研究总结AI辅助自动形式化的流程、挑战与经验，面向可信科学计算讨论如何衔接自然语言描述与形式化验证。其贡献在于把自动形式化从纯数学定理拓展到应用数学与科学计算场景，并为后续教育应用提供方法参考。",
+      "llm_title_zh": "面向可信科学计算的AI辅助自动形式化：案例研究与经验教训",
+      "llm_motivation_cn": "纯数学自动形式化已有进展，但应用数学描述常涉及计算流程与建模变换，形式化更困难。",
+      "llm_method_cn": "采用智能体式AI工具开展案例研究，总结应用数学问题自动形式化的流程与经验。",
+      "llm_result_cn": "案例显示自动形式化需处理过程性描述，并依赖形式库与验证环节的配合。",
+      "llm_conclusion_cn": "为可信科学计算中的AI辅助自动形式化提供可迁移经验，但未涉及课堂教学。",
+      "llm_tags": [
+        "query:lme"
+      ],
+      "matched_query_tag": "query:lme",
+      "matched_query_text": "automatic formalization of natural language mathematical statements into formal proof languages",
+      "matched_requirement_id": "req-5",
+      "selection_source": "fresh_fetch",
+      "quick_tier": "6"
+    },
+    {
+      "id": "2611.37742v1",
+      "source": "arxiv",
+      "title": "ProofVMM: A Maturity Model for Auditing Lean Proofs",
+      "abstract": "Interactive theorem provers such as Lean~4 verify whether a proof term inhabits its formal type, yet they do not check whether that type matches the intended source claim or whether auxiliary proofs advance a target theorem. We introduce \\textbf{ProofVMM} (the Proof Verification Maturity Model), a five-tier framework ($L_0$--$L_4$) with four transition gates that separates automated verification status ($L_{\\mathrm{tech}}$) from audited semantic faithfulness ($L_{\\mathrm{cred}}$), defining the \\emph{Compile--Faithfulness Gap} as $Δ= L_{\\mathrm{tech}} - L_{\\mathrm{cred}}$, and that propagates maturity across a dependency graph. Applying ProofVMM to the 10-mission \\emph{Prove2Me} campaign (aiming to multiply integers faster than $O(n \\log n)$ time) reveals that whilst 5 missions display a \\texttt{Proved} status with zero open leaves, only 3 establish full-scope claims while the other 2 verify fixed-constant special cases. An interactive session with \\texttt{DeepSeek V4.1 Flash} on an open frontier target further produces 21 kernel-checked auxiliary theorems that leave the target leaf untouched, exposing totalisation traps, mis-indexed specifications, and scope mismatches. ProofVMM turns binary \\texttt{Proved} labels into an auditable breakdown of what has actually been established.",
+      "authors": [
+        "Gustas Mickus",
+        "Linas Petkevicius"
+      ],
+      "primary_category": "cs.LO",
+      "categories": [
+        "cs.LO"
+      ],
+      "published": "2026-11-27T16:52:07+00:00",
+      "link": "https://arxiv.org/pdf/2611.37742v1",
+      "tags": [
+        "keyword:lme",
+        "query:lme"
+      ],
+      "llm_score": 6.0,
+      "llm_evidence_en": "audits whether Lean proof types faithfully match intended source claims, addressing formalization faithfulness",
+      "llm_evidence_cn": "审计Lean证明类型是否忠实对应原始命题，直指自动形式化的忠实性问题",
+      "llm_evidence": "审计Lean证明类型是否忠实对应原始命题，直指自动形式化的忠实性问题",
+      "canonical_evidence": "审计Lean证明类型是否忠实对应原始命题，直指自动形式化的忠实性问题",
+      "llm_tldr_en": "Lean 4 checks proof terms but not whether the formal type matches the intended claim. ProofVMM is a five-tier maturity model with four transition gates that separates technical compilation from audited semantic faithfulness, applied to the Prove2Me campaign.",
+      "llm_tldr_cn": "交互式定理证明器只能验证证明项是否满足形式类型，却无法判断该类型是否忠实于原始命题，导致编译成功与语义可信之间出现落差。作者提出ProofVMM五级成熟度模型，用四道转换门将技术验证等级与经审计的语义忠实等级分离，并让成熟度沿证明依赖图传播。将其应用于Prove2Me十项任务后，揭示了部分任务虽通过编译却未真正推进目标定理。该框架为Lean证明审计与自动形式化结果的可信度评估提供了可操作的分级标准。",
+      "llm_tldr": "交互式定理证明器只能验证证明项是否满足形式类型，却无法判断该类型是否忠实于原始命题，导致编译成功与语义可信之间出现落差。作者提出ProofVMM五级成熟度模型，用四道转换门将技术验证等级与经审计的语义忠实等级分离，并让成熟度沿证明依赖图传播。将其应用于Prove2Me十项任务后，揭示了部分任务虽通过编译却未真正推进目标定理。该框架为Lean证明审计与自动形式化结果的可信度评估提供了可操作的分级标准。",
+      "llm_title_zh": "ProofVMM：一种用于审计Lean证明的成熟度模型",
+      "llm_motivation_cn": "Lean等证明助手只检验证明项是否具有该类型，却不检验类型是否忠实于原始命题，存在编译与语义之间的落差。",
+      "llm_method_cn": "提出五级成熟度模型与四道转换门，将技术验证等级与经审计的语义忠实等级分离，并沿证明依赖图传播成熟度。",
+      "llm_result_cn": "在Prove2Me十项任务上应用该模型，发现部分任务虽通过编译却未真正推进目标定理，量化了编译—忠实度差距。",
+      "llm_conclusion_cn": "该分级框架为Lean证明审计与自动形式化结果的可信度评估提供了可操作标准。",
+      "llm_tags": [
+        "query:lme"
+      ],
+      "matched_query_tag": "query:lme",
+      "matched_query_text": "automatic formalization of natural language mathematical statements into formal proof languages",
+      "matched_requirement_id": "req-5",
+      "selection_source": "fresh_fetch",
+      "quick_tier": "6"
+    }
+  ]
+}

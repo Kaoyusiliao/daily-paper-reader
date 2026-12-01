@@ -1,0 +1,41 @@
+{
+  "date": "20261201",
+  "date_label": "",
+  "generated_at": "2026-12-01 09:21:57 UTC",
+  "recommend_exists": true,
+  "run_count": 1,
+  "papers": [
+    {
+      "paper_id": "2611.31033v1",
+      "route": "202612/01/2611.31033v1-ai-assisted-auto-formalization-for-trustworthy-scientific-computing-case-studies-and-lessons-learned",
+      "title": "AI-Assisted Auto-formalization for Trustworthy Scientific Computing: Case Studies and Lessons Learned",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "lme"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "利用智能体工具对应用数学问题进行AI辅助自动形式化",
+      "first_seen_at": "2026-12-01 09:21:57 UTC",
+      "updated_at": "2026-12-01 09:21:57 UTC"
+    },
+    {
+      "paper_id": "2611.37742v1",
+      "route": "202612/01/2611.37742v1-proofvmm-a-maturity-model-for-auditing-lean-proofs",
+      "title": "ProofVMM: A Maturity Model for Auditing Lean Proofs",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "lme"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "审计Lean证明类型是否忠实对应原始命题，直指自动形式化的忠实性问题",
+      "first_seen_at": "2026-12-01 09:21:57 UTC",
+      "updated_at": "2026-12-01 09:21:57 UTC"
+    }
+  ]
+}
