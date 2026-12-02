@@ -48,17 +48,17 @@
 <section class="dpr-home-dashboard-card dpr-home-report-card">
   <div class="dpr-home-dashboard-header">
     <div>
-      <span class="dpr-home-dashboard-kicker">2026-12-01</span>
+      <span class="dpr-home-dashboard-kicker">2026-12-02</span>
       <h3 class="dpr-home-dashboard-title">今日汇总</h3>
     </div>
-    <strong class="dpr-home-dashboard-count">共 2 篇</strong>
+    <strong class="dpr-home-dashboard-count">共 3 篇</strong>
   </div>
   <dl class="dpr-home-dashboard-stats">
     <div class="dpr-home-dashboard-stat"><dt>累计更新</dt><dd>1 次</dd></div>
     <div class="dpr-home-dashboard-stat"><dt>精读</dt><dd>0</dd></div>
-    <div class="dpr-home-dashboard-stat"><dt>速读</dt><dd>2</dd></div>
+    <div class="dpr-home-dashboard-stat"><dt>速读</dt><dd>3</dd></div>
   </dl>
-  <p class="dpr-home-dashboard-body">最近更新：2026-12-01 09:21:57 UTC<br>状态：成功</p>
+  <p class="dpr-home-dashboard-body">最近更新：2026-12-02 15:25:55 UTC<br>状态：成功</p>
 </section>
 <section class="dpr-home-dashboard-card dpr-home-brief-card">
   <div class="dpr-home-dashboard-header">
@@ -69,7 +69,9 @@
     <strong class="dpr-home-dashboard-count">AI</strong>
   </div>
   <div class="dpr-home-dashboard-body">
-<p>今日速读两篇 6.0 分论文，聚焦 AI 辅助形式化与 Lean 证明审计。值得关注的是 AI 辅助科学计算中的可信形式化案例经验，以及用成熟度模型审计 Lean 证明的思路。普通读者可先看 ProofVMM 了解如何评估证明质量，再结合案例判断 AI 辅助形式化的落地边界。</p>
+<p>今天速读了 3 篇论文（均为 6.0 分，无精读），主题集中在用 LLM 智能体做可验证证明生成与库级证明优化，另有一篇 NLP/AI 在智能辅导系统中的应用。</p>
+<p>最值得看的是两条主线：一是《Interactive Proofs as a Unified Framework...》提出的“交互式证明”统一评估框架，二是《OPAL》用指标驱动编码智能体在库规模上优化证明，两者正好互补——一个管评测、一个管规模化落地。</p>
+<p>普通读者可先从交互式证明框架那篇入手建立评判思路，再按兴趣看 OPAL 的工程做法或智能辅导系统的应用综述。</p>
   </div>
 </section>
 <section class="dpr-home-dashboard-card dpr-home-deep-card">
@@ -91,12 +93,12 @@
       <span class="dpr-home-dashboard-kicker">今日累计</span>
       <h3 class="dpr-home-dashboard-title">速读推荐</h3>
     </div>
-    <strong class="dpr-home-dashboard-count">2 篇</strong>
+    <strong class="dpr-home-dashboard-count">3 篇</strong>
   </div>
   <div class="dpr-home-dashboard-body">
-<ul class="dpr-home-dashboard-paper-list"><li><span class="dpr-home-dashboard-paper-title" title="AI-Assisted Auto-formalization for Trustworthy Scientific Computing: Case Studies and Lessons Learned">AI-Assisted Auto-formalization for Trustworthy Scientific Computing: Case Studies and Lessons Learned</span></li><li><span class="dpr-home-dashboard-paper-title" title="ProofVMM: A Maturity Model for Auditing Lean Proofs">ProofVMM: A Maturity Model for Auditing Lean Proofs</span></li></ul>
+<ul class="dpr-home-dashboard-paper-list"><li><span class="dpr-home-dashboard-paper-title" title="Interactive Proofs as a Unified Framework for Evaluating and Leveraging Verifiable Proof Generation by LLM Agents">Interactive Proofs as a Unified Framework for Evaluating and Leveraging Verifiable Proof Generation by LLM Agents</span></li><li><span class="dpr-home-dashboard-paper-title" title="On Applications of Natural Language Processing and Artificial Intelligence in Intelligent Tutoring Systems">On Applications of Natural Language Processing and Artificial Intelligence in Intelligent Tutoring Systems</span></li><li><span class="dpr-home-dashboard-paper-title" title="OPAL: Optimizing Proofs at Library Scale via Metric-Driven Coding Agents">OPAL: Optimizing Proofs at Library Scale via Metric-Driven Coding Agents</span></li></ul>
   </div>
-  <div class="dpr-home-dashboard-tags"><span class="dpr-home-dashboard-tag">lme <strong>2</strong></span></div>
+  <div class="dpr-home-dashboard-tags"><span class="dpr-home-dashboard-tag">lme <strong>3</strong></span></div>
 </section>
 </div>
 

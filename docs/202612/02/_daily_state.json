@@ -1,0 +1,57 @@
+{
+  "date": "20261202",
+  "date_label": "",
+  "generated_at": "2026-12-02 15:25:55 UTC",
+  "recommend_exists": true,
+  "run_count": 1,
+  "papers": [
+    {
+      "paper_id": "2611.33676v1",
+      "route": "202612/02/2611.33676v1-interactive-proofs-as-a-unified-framework-for-evaluating-and-leveraging-verifiable-proof-generation-by-llm-agents",
+      "title": "Interactive Proofs as a Unified Framework for Evaluating and Leveraging Verifiable Proof Generation by LLM Agents",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "lme"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "评估大语言模型智能体与形式验证器交互生成可验证证明的基准",
+      "first_seen_at": "2026-12-02 15:25:55 UTC",
+      "updated_at": "2026-12-02 15:25:55 UTC"
+    },
+    {
+      "paper_id": "2611.35679v1",
+      "route": "202612/02/2611.35679v1-on-applications-of-natural-language-processing-and-artificial-intelligence-in-intelligent-tutoring-systems",
+      "title": "On Applications of Natural Language Processing and Artificial Intelligence in Intelligent Tutoring Systems",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "lme"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "人工智能与自然语言处理用于智能辅导、学生建模与干预生成",
+      "first_seen_at": "2026-12-02 15:25:55 UTC",
+      "updated_at": "2026-12-02 15:25:55 UTC"
+    },
+    {
+      "paper_id": "2611.40707v1",
+      "route": "202612/02/2611.40707v1-opal-optimizing-proofs-at-library-scale-via-metric-driven-coding-agents",
+      "title": "OPAL: Optimizing Proofs at Library Scale via Metric-Driven Coding Agents",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "lme"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "用大模型编码智能体优化 Lean blueprint 仓库，与自动形式化和 AI 辅助形式数学相关",
+      "first_seen_at": "2026-12-02 15:25:55 UTC",
+      "updated_at": "2026-12-02 15:25:55 UTC"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "label": "2026-12-02",
+  "date": "2026-12-02",
+  "generated_at": "2026-12-02T15:25:58",
+  "count": 3,
+  "papers": [
+    {
+      "paper_id": "202612/02/2611.33676v1-interactive-proofs-as-a-unified-framework-for-evaluating-and-leveraging-verifiable-proof-generation-by-llm-agents",
+      "section": "quick",
+      "title_en": "Interactive Proofs as a Unified Framework for Evaluating and Leveraging Verifiable Proof Generation by LLM Agents",
+      "authors": "Yankai Shu, Xingyu Zhao, Chuan Mao, Congchi Yin",
+      "date": "2026-11-25",
+      "pdf": "https://arxiv.org/pdf/2611.33676v1",
+      "score": "6.0",
+      "evidence": "评估大语言模型智能体与形式验证器交互生成可验证证明的基准",
+      "tldr": "大语言模型辅助定理证明受到广泛关注，但关键不只是判断命题真假，而是产出可被人类或形式验证工具独立检验的证据。本文借鉴计算复杂性中的交互式证明系统，将大语言模型智能体视为证明者，在指定协议下与形式验证器交互，并提出Merlin-Bench基准来评估其与具体证明语言无关的可验证证明生成能力。这为衡量大模型形式验证能力提供了统一框架。",
+      "tags": "query:lme",
+      "abstract_en": "Recent advances in LLM-assisted theorem proving and program verification have attracted widespread attention. Beyond determining whether a proposition is true, LLM agents must produce evidence that can be independently checked by humans or formal verification tools. To evaluate the underlying, protocol-agnostic ability of LLM agents to construct verifiable proofs-rather than their proficiency with any particular proof language or verification tool, we introduce Merlin-Bench. Drawing on interactive proof systems from computational complexity theory, we cast an LLM agent as the prover: under a designated protocol, the agent interacts with a formal verifier to substantiate its claimed answer to a problem instance. We develop an automated framework for constructing test cases and use it to create 100 cases across 15 problem families, each formulated within this prover-verifier framework. Experiments with 10 frontier LLMs across multiple agent harnesses show that reliably producing verifiable proofs in accordance with specified protocols remains a substantial challenge. Our case studies further provide actionable insights into improving agents' ability to generate verifier-accepted proofs: tool use is essential for completing practical proof tasks; different forms of guidance, ranging from engineering instructions to problem-specific knowledge, substantially affect success rates on interactive-proof tasks; and proof-solving experience distilled from abstract tasks can transfer to concrete, real-world verification tasks.",
+      "source": "arxiv",
+      "selection_source": "fresh_fetch"
+    },
+    {
+      "paper_id": "202612/02/2611.35679v1-on-applications-of-natural-language-processing-and-artificial-intelligence-in-intelligent-tutoring-systems",
+      "section": "quick",
+      "title_en": "On Applications of Natural Language Processing and Artificial Intelligence in Intelligent Tutoring Systems",
+      "authors": "Kia Karbasi",
+      "date": "2026-11-26",
+      "pdf": "https://arxiv.org/pdf/2611.35679v1",
+      "score": "6.0",
+      "evidence": "人工智能与自然语言处理用于智能辅导、学生建模与干预生成",
+      "tldr": "针对智能辅导系统如何利用语言与教育数据改进教学闭环这一问题，论文系统考察自然语言处理与人工智能在干预生成、学生建模等五类辅导功能中的作用。作者结合结构化建模与文本分析，比较各类方法在不同辅导环节上的有效性与失效情形。结果显示技术收益高度依赖具体功能，需要按功能精准对接而非笼统引入。该工作为智能课堂中的人机协同与学习分析提供了功能层面的设计依据。",
+      "tags": "query:lme",
+      "abstract_en": "Intelligent tutoring systems adapt instruction by estimating what a student understands, selecting what the student should encounter next, and delivering interventions that support learning. Natural language processing and artificial intelligence offer new ways to improve this loop because tutoring systems are built around linguistic and educational artifacts: questions, hints, explanations, standards, knowledge components, and student histories. This dissertation studies where those techniques help, where they fail, and how they should be connected to specific tutoring functions. The dissertation examines five research directions across intervention generation and student modeling. First, it shows that structured multi-agent collaboration can improve the pedagogical quality of automatically generated mathematics questions. Second, it analyzes Deep Knowledge Tracing and argues that the relations learned by the model are better interpreted as prerequisite-like dependencies than as generic exercise associations. Third, it tests whether pretrained semantic representations can improve knowledge tracing by initializing knowledge-component inputs, finding that semantic similarity alone does not reliably improve performance. Fourth, it shows that text embeddings can be more useful when they reorganize the knowledge-component space itself, improving downstream knowledge tracing under the right data conditions. Finally, it introduces ReasonKT as a preliminary framework for reasoning-based knowledge tracing and evaluates a prompt-only instantiation that produces above-chance ranking signal and inspectable reasoning traces. Language is not uniformly beneficial as an added feature; it becomes useful when it helps model student knowledge, interpret educational structure, generate instructional interventions, or connect these components into a more coherent adaptive system.",
+      "source": "arxiv",
+      "selection_source": "fresh_fetch"
+    },
+    {
+      "paper_id": "202612/02/2611.40707v1-opal-optimizing-proofs-at-library-scale-via-metric-driven-coding-agents",
+      "section": "quick",
+      "title_en": "OPAL: Optimizing Proofs at Library Scale via Metric-Driven Coding Agents",
+      "authors": "Chengwu Liu, Zijin Feng, Ye Yuan, Yifang Qin, Botao Li, Jiaxuan Xie, Siqi Li, Pu Suo, Haoli Bai, Yichun Yin, Lifeng Shang, Ming Zhang",
+      "date": "2026-11-30",
+      "pdf": "https://arxiv.org/pdf/2611.40707v1",
+      "score": "6.0",
+      "evidence": "用大模型编码智能体优化 Lean blueprint 仓库，与自动形式化和 AI 辅助形式数学相关",
+      "tldr": "随着自动形式化与自动定理证明发展，Lean 与 mathlib 中的证明不断累积可优化空间，且多数提交跨文件、超出定理级方法的能力。作者提出 OPAL，将仓库级、指标驱动的证明优化定义为新任务，让编码智能体自由重构 blueprint 仓库以优化指标。研究基于 mathlib 提交统计说明跨文件优化的普遍性，并展示智能体在仓库层面的优化效果。该工作为 LLM 与 Lean 形式化流程结合提供了可复用的自动化工具，间接支撑形式验证进入教学场景的基础设施建设。",
+      "tags": "query:lme",
+      "abstract_en": "Driven by rapid progress in autoformalization and automated theorem proving, formal mathematics is scaling up: mathematicians, often with AI assistance, advance large formalization projects around Lean blueprints, which tightly link a LaTeX proof plan to the Lean codebase. As mathlib and proof automation evolve, finished proofs accumulate optimization opportunities. Yet even in the mature mathlib library, 41% of commits add no new mathematics but improve existing proofs (shortening, deduplication, faster compilation), and 62% of these span multiple files, beyond the reach of theorem-level methods. We introduce OPAL, the first repository-level, metric-driven proof-optimization task, where an agent freely refactors a blueprint repository toward repository-level objectives. We instantiate OPAL with six metrics grounded in empirically mined human maintenance tendencies, including proof length, import closure, mathlib duplication, and elaboration cost. Optimizing these metrics freely, however, invites reward hacking, such as deleting a theorem to shorten the code, so evaluation needs a contract on what must stay intact. Our key observation is that blueprint structure itself supplies this contract: \\lean{} links pin down which theorems constitute a project's final targets (5-19% of all declarations), whose statements must be preserved, while the remaining 81-95% of auxiliary code may be freely refactored. We implement this contract as an executable semantic-preservation checker. Building on it, we release OPAL-Bench, comprising 162 task instances from 18 real-world Lean blueprint projects, together with a sandboxed agent harness. Experiments show that coding agents can deliver genuine optimization gains beyond the level of single human commits, while ablations show that with the contract absent from the agent's world nearly half of accepted improvements do not survive semantic verification.",
+      "source": "arxiv",
+      "selection_source": "fresh_fetch"
+    }
+  ],
+  "errors": []
+}
