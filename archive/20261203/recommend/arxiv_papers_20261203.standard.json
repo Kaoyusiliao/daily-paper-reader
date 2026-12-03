@@ -1,0 +1,57 @@
+{
+  "mode": "standard",
+  "generated_at": "2026-12-03T20:27:32.425141+00:00",
+  "stats": {
+    "mode": "standard",
+    "tag_count": 1,
+    "deep_divecandidates": 0,
+    "deep_cap": 6,
+    "deep_selected": 0,
+    "quick_candidates": 1,
+    "quick_skim_target": 11,
+    "quick_selected": 1
+  },
+  "deep_dive": [],
+  "quick_skim": [
+    {
+      "id": "2612.02169v1",
+      "source": "arxiv",
+      "title": "Nagata's Conjecture: Proof and Formalization by Open AI",
+      "abstract": "We present a self-contained proof of Nagata's Conjecture, following as closely as possible the manuscript posted by Open AI and discussing alongside the changes necessary to turn it into a submission that can be accepted for publication in a journal. Furthermore, we inspect the accompanying Lean formalization also provided by Open AI and verify that the formalized statement actually corresponds to Nagata's Conjecture. We determine how closely the formalized proof follows the arguments in the natural language proof and comment on the quality of the code and what changes are needed to make it suitable for further use by mathematicians and AI tools.",
+      "authors": [
+        "Thomas Eckl"
+      ],
+      "primary_category": "math.AG",
+      "categories": [
+        "math.AG"
+      ],
+      "published": "2026-12-01T16:31:54+00:00",
+      "link": "https://arxiv.org/pdf/2612.02169v1",
+      "tags": [
+        "keyword:lme",
+        "query:lme"
+      ],
+      "llm_score": 7.0,
+      "llm_evidence_en": "audits Lean formalization of an LLM-produced proof and its correspondence to natural language statement",
+      "llm_evidence_cn": "核查大模型生成证明的Lean形式化及其与自然语言陈述的对应",
+      "llm_evidence": "核查大模型生成证明的Lean形式化及其与自然语言陈述的对应",
+      "canonical_evidence": "核查大模型生成证明的Lean形式化及其与自然语言陈述的对应",
+      "llm_tldr_en": "The paper reconstructs OpenAI's proof of Nagata's Conjecture and audits its Lean formalization, verifying that the formal statement matches the conjecture and assessing how faithfully the formal proof follows the natural-language argument and how reusable the code is.",
+      "llm_tldr_cn": "大模型自动生成的数学证明与形式化代码难以被独立核验，其可信度尚不清楚。作者完整重构了OpenAI给出的Nagata猜想证明，并逐条检查其随附的Lean形式化代码，确认形式化陈述是否真正对应原猜想，同时比较形式化证明与自然语言论证的贴合程度并评估代码质量。结果显示形式化基本成立，但仍需修改才能供数学家与AI工具进一步使用。该工作为评估大模型自动形式化与形式验证的可靠性提供了具体案例与方法参照。",
+      "llm_tldr": "大模型自动生成的数学证明与形式化代码难以被独立核验，其可信度尚不清楚。作者完整重构了OpenAI给出的Nagata猜想证明，并逐条检查其随附的Lean形式化代码，确认形式化陈述是否真正对应原猜想，同时比较形式化证明与自然语言论证的贴合程度并评估代码质量。结果显示形式化基本成立，但仍需修改才能供数学家与AI工具进一步使用。该工作为评估大模型自动形式化与形式验证的可靠性提供了具体案例与方法参照。",
+      "llm_title_zh": "Nagata猜想：OpenAI给出的证明与形式化",
+      "llm_motivation_cn": "大模型自动产出的数学证明与Lean形式化代码缺乏独立核验，其可信度有待考察。",
+      "llm_method_cn": "作者重构OpenAI的Nagata猜想证明，并逐条核查其Lean形式化陈述、证明结构与代码质量。",
+      "llm_result_cn": "确认形式化陈述确实对应Nagata猜想，并量化形式化证明与自然语言论证的贴合程度。",
+      "llm_conclusion_cn": "指出形式化代码仍需修改才能被数学家与AI工具复用，为自动形式化评估提供案例。",
+      "llm_tags": [
+        "query:lme"
+      ],
+      "matched_query_tag": "query:lme",
+      "matched_query_text": "automatic formalization of natural language mathematical statements into formal proof languages",
+      "matched_requirement_id": "req-5",
+      "selection_source": "fresh_fetch",
+      "quick_tier": "7"
+    }
+  ]
+}

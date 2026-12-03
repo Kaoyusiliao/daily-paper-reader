@@ -1,0 +1,1979 @@
+Title: Nagata's Conjecture: Proof and Formalization by Open AI
+
+URL Source: https://arxiv.org/pdf/2612.02169v1
+
+Published Time: Wed, 02 Dec 2026 04:37:12 GMT
+
+Number of Pages: 26
+
+Markdown Content:
+NAGATA’S CONJECTURE: PROOF AND LEAN FORMALIZATION BY OPEN AI 
+
+THOMAS ECKL 
+
+Abstract. We present a self-contained proof of Nagata’s Conjecture, follow-ing as closely as possible the manuscript posted by Open AI and discussing alongside the changes necessary to turn it into a submission that can be ac-cepted for publication in a journal. Furthermore, we inspect the accompanying Lean formalization also provided by Open AI and verify that the formalized statement actually corresponds to Nagata’s Conjecture. We determine how closely the formalized proof follows the arguments in the natural language proof and comment on the quality of the code and what changes are needed to make it suitable for further use by mathematicians and AI tools. 
+
+0. Introduction 
+
+In 1959 Masayoshi Nagata published a solution to Hilbert’s 14th problem, dis-proving the finite generatedness of certain rings of invariants [Nag59]. On the way, he stated the following conjecture: 
+
+Theorem (conjectured by Nagata, proven in [Ope26a]) . For r ≥ 10 very general distinct points p1, . . . , p r in the complex projective plane P2 
+
+> C
+
+every plane algebraic curve C ⊆ P2 
+
+> C
+
+of degree d and multiplicity mi := mult pi C in point pi, i = 1 , . . . , r ,satisfies 
+
+d√r > 
+
+> r
+
+X
+
+> i=1
+
+mi.
+
+He proved it immediately for square numbers r = k2 ≥ 10, sufficient for his pur-poses, but explicitly asked it for all r ≥ 10. Note that in subsequent reformulations of Nagata’s Conjecture the strict inequality was replaced by ≥ (see e.g. [Laz04, Rem.5.1.14]. Nagata, however, showed it with > already in the square case, and this proof is less straight-forward than showing that H −
+
+q 1
+
+> r
+
+P 
+
+> i
+
+Ei is a nef divisor on the blow up of P2 
+
+> C
+
+in the points p1, . . . , p n (see Sec. 1.3). A more complete history of the approaches to the Conjecture, with further context and motivation, can be found in [Tev26; Bru26]. On October 6th, 2026, Open AI released a manuscript, one of many, claiming to present a proof of Nagata’s Conjecture and dated on September 23, 2026 [Ope26a]. It was accompanied by a Lean repository asserting to contain a formalization of both Conjecture and proof. In the following weeks, Jenia Tevelev [Tev26] posted an account of the proof on the arXiv, and Juliette Bruce [Bru26] explored its strategy on a closely related conjecture, the Nagata-Biran-Szemberg Conjecture. Neither of them discussed the Lean formalization. 
+
+2020 Mathematics Subject Classification. 14C20, 14J26. 
+
+Key words and phrases. Nagata’s Conjecture, Open AI, Lean formalization.  
+
+> 1arXiv:2612.02169v1 [math.AG] 1 Dec 2026 2THOMAS ECKL
+
+In this paper, we will pursue objectives different to those in the works of Tevelev and Bruce: 
+
+• How close is the Open AI manuscript to an article of a standard that makes it acceptable for a serious mathematical journal? What changes need to be made? To this purpose we produce a write-up of our own as close as possible to the proposed proof, thus also verifying its correctness. 
+
+• A formalization of a theorem and its proof can only be trusted if the for-malised statement corresponds to the natural language theorem. Verifying this is a non-trivial task, especially if the code is of poor standard, and we discuss it for the Lean repository provided by Open AI. 
+
+• We also investigate how close the formalised proof follows the natural lan-guage proof in the manuscript, and what could be the reasons for deviations. We will not try to change the proof making it more conceptual (but see Bruce’ tropical-geometric point of view in [Bru26]), and we will not present applications of the strategy or intermediate results to other problems, which will certainly happen extensively in the near future: once again, Bruce [Bru26] already applied the proof (methods) to the Nagata-Biran-Szemberg Conjecture. Open AI’s proof combines four methods already well-known and in use for some, and sometimes even for a long time: Ciliberto-Miranda’s degeneration method to the normal cone, as outlined in [CM98]; calculating sections of line bundles on elliptic curves as theta functions, a classical topic (see [Mum83]); calculating linear systems on surfaces by degenerating distinct points to one fat point, as found in several papers of Laurent Evain [Eva07]; and interpolation of functions on integral lattice points, as promoted by Marcin Dumnicki [Dum07]. The original contribution in the proof is the careful choice of the parameters for the degenerations that allow to put these methods together; these choices are (mostly) not motivated but just shown to work. In that respect Open AI’s proof resembles the many (counter)examples recently found (or announced) by Large Language Models (see e.g. [Alp26; Tao26], [Ope26c]). The tropical-geometric point of view presented by Bruce in [Bru26] may provide a conceptual framework for these choices. The main problem of Open AI’s manuscript is its style, specifically the introduc-tion of a lot of often quite informal terminology which has no counterpart in the existing literature and may actually try to imitate entries on discussion boards like MathOverflow [Mat26], but is neither explained nor defined properly in the text. We will not list examples of this malpractice but provide a concordance between Open AI’s manuscript and the presentation in this paper, to allow comparisons by the interested reader. Beyond these endemic but low-level problems, the arguments unfold in a sur-prisingly coherent way, leading to a surprisingly simple proof. We will rewrite it to make this point, and also to provide a proper reference for further uses. 
+
+The proof strategy. We give a short overview of the proof, leaving all the details for Section 1. (0) In a preliminary step, the multiplicities in the points pi can all be assumed to be ≥ m, and it remains to show that d ≥ √rm . Such a homogenization argument is already present in [Nag65, Prop.III.1.1], as cited by Open AI. NAGATA’S CONJECTURE: OPEN AI’S PROOF AND FORMALIZATION 3
+
+(1) The proof of the inequality for a square-number of points r = k2, k ≥ 4, is strictly speaking not necessary, because Nagata already included it in [Nag59]. But Open AI uses a degeneration argument to the normal cone of a smooth curve C ⊆ P2 
+
+> C
+
+of degree k parallel to the argument in the non-square case, thus further illustrating the power of Ciliberto-Miranda’s degeneration method. In this particular situation, k2 distinct points in P2
+
+> C
+
+are degenerated to k2 distinct points on C and thus to k2 distinct points on the normal cone of C.(2) The proof of the non-square case starts with degenerations to the normal cone of a smooth curve C ⊆ P2 
+
+> C
+
+of degree 3: First, 9 of the r points are degenerated to 9 distinct points on C and thus to the normal cone, whereas the remaining r − 9 points stay away from C. Then, in the same way as in the square case, we can deduce d > 3m.(3) In the next step, the remaining r − 9 points are degenerated to a fat point on the normal cone, and the Conjecture is reduced to showing that certain linear systems on the normal cone, given by the vanishing of a collection of partial derivatives in this fat point and the 9 points of multiplicity ≥ m on 
+
+C, are empty. It is not obvious at all why not all the r points at once can be degenerated to a fat point on the normal cone; the following calculations just show that it works to fix 9 points on the cubic. (4) It pays off to degenerate to the normal cone of an elliptic curve C if you interpret it as the quotient 
+
+Cτ = C/Z · 2πi ⊕ Z · log τ, τ ∈ (0 , 1) of the complex line C by the action of the lattice Z · 2πi ⊕ Z · log τ . Then, sections of line bundles on C can be represented by theta functions , that are holomorphic functions on C∗, the intermediate covering of Cτ of the universal covering 
+
+C τ 7 →eτ
+
+−→ C∗ → Cτ ,
+
+descending to a section of the line bundle on Cτ . The descent is possible if the holomorphic function satisfies a functional equation involving automor-phy factors resp. systems of multipliers. Writing the holomorphic function on C∗ as a Laurent series in the parameter τ , the functional equation forces the coefficients of the series to depend on only finitely many of them. Con-sequently, the linear systems whose emptyness must be shown for the proof correspond to kernels in a finite-dimensional vector space Wτ of Laurent series of a linear map Jτ determined by the finitely many partial derivatives that need to vanish in the fat point. (5) Therefore, it suffices to verify that the linear map Jτ is injective for some choice of the parameter τ ∈ (0 , 1). Unfortunately, this is too difficult to be calculated directly. Instead, taking the limit τ → 0 (thus justifying the choice τ ∈ (0 , 1) in (4)), leads to a much simpler limit linear map J0, whose injectivity immediately implies the injectivity of Jτ for τ sufficiently small. From a geometric point of view, not needed in the calculations, Cτ degen-erates to a rational nodal cubic when τ → 0. So in principle, we calculate with sections of line bundles on such a nodal cubic, once again highlighting the universality of the degeneration method. 4 THOMAS ECKL 
+
+(6) In terms of a suitable basis, whose elements are limits of Laurent series in 
+
+Wτ , the linear map J0 is described by a matrix whose entries are evaluations of monomials in integral lattice points. Dumnicki realised the correspon-dence between the rank of such matrices and the existence of polynomials interpolating functions on the integral lattice points and proved a criterion deducing full rank from the shape of the set of integral lattice points in the plane ([Dum07, Prop.13], but also see [Eck08, Thm.2.2]). Verifying this criterion for the shape obtained from J0 requires a careful choice of the parameters involved in the constructions above, in particular of the multipier systems in the functional equations of the theta functions. It is not clear why the choices made by Open AI are among those which finally work, nor whether they are the only ones possible. In the next section we present the details of this proof sketch. We avoid most of the proofs by contradiction used in Open AI’s manuscript by applying upper semi-continuity of cohomology groups in flat families (see [Har77, Thm.III.12.8]). Without this theorem, the proofs by contradiction are inevitable, so not being aware of it may be the reason for their presence in Open AI’s proof. 
+
+The Lean Formalization. Inspecting the formalization of Nagata’s Conjecture and its proof in the Theorem Prover Lean [Lea] is a challenging task. First of all, to compile it from a Lean repository, we must extract the relevant parts of the code from the Lean formalizations of all the other results posted at the same time, because the whole collection of files is too large. This requires to know the depen-dencies between these files; fortunately, the files in the folder dedicated to Nagata’s Conjecture only depend on each other and files from the Mathlib library [Mata]. Second, the code looks like a paradigm of AI slop: Arbitrary and mostly un-structured split-up of the material between the files, theorems with page long lists of assumptions, several versions of the same theorems with gradual changes in as-sumptions and conclusions, highly nested proofs whose core steps are hard to spot, and many more annoying features that make it difficult to follow the arguments. However, the extracted code compiles, and we can check that it only depends on the classical axioms, without postulating any trivializing shortcuts. That leaves us with two tasks: 
+
+• Verify that the statement supposedly formalizing Nagata’s Conjecture cor-responds to what we understand by Nagata’s Conjecture. This means look-ing at the notions appearing in the Conjecture, like points in the complex projective plane, very general, plane algebraic curves and multiplicities, and check whether their formalizations correspond to what we want them to describe. In full generality, this correspondence problem is difficult and unsolved, and probably unsolvable (see [DD26]). In our restricted situ-ation, the verification can be carried out successfully by hand, with two main issues to overcome (see Sec. 2.1 for details): First, the definition of a plane algebraic curve is non-standard, namely as an algebraic cycle and not as a divisor in a linear system. A reason for this deviation maybe that the notions of line bundles and linear systems are still missing in Mathlib, but lack of information on how Open AI proceeded to find their proofs make this difficult to ascertain. Since the formalization reduces the statement for plane algebraic curves to the equivalent statement NAGATA’S CONJECTURE: OPEN AI’S PROOF AND FORMALIZATION 5
+
+for homogeneous polynomials, which is also equivalent to the statement for members of linear systems, this difference does not affect the trust in the correspondence of formalization and human-language statement. Second, some definitions require algorithms, for example the dehomog-enization of homogeneous polynomials, and we need to be sure that these algorithms produce the claimed outputs. This can be guaranteed by cer-tificates , or in more mathematical terms, proofs of the properties that the outputs are supposed to satisfy. Notions in Mathlib always come with such certificates (also referred to as their APIs, in programming slang). In the Open AI formalization, however, they are mostly missing, for example for the dehomogenization. Nevertheless, the algorithms are still simple enough to be scrutinized by hand. 
+
+• Compare the formalization with the natural-language proof in the manu-script. Once again, notions not yet formalized in Mathlib, like the already mentioned line bundles, linear systems and cohomology, seem to lead to de-viations from the written-up arguments. Most notably, instead of a degen-eration to the normal cone of a smooth curve of degree k in the square case, the formalization uses the degeneration to k lines intersecting in simple nor-mal crossings. This allows a direct calculation of the involved cohomology classes without invoking the geometric framework and the cohomological machinery, but obscure the line of arguments in the formalisation. We will discuss these examples in Sec. 2.2. 
+
+Conclusion. After scrutinizing Open AI’s manuscript and even rewriting it to re-move the worst deficiencies and inaccuracies in style, and after inspecting the Lean formalization for correspondence both to the statement of Nagata’s Conjecture and the proposed natural language proof, it is reasonable to declare that Nagata’s Conjecture is a theorem, and its proof can closely follow the manuscript. The for-malized proof mostly deviates when replacing applications of general theorems by direct calculations, which already occurs in the manuscript itself (see Rem. 1.8). It is tempting to speculate that these replacements happen when general theorems involve notions that are not yet present in Mathlib. All these findings show the severe quality issues of Open AI’s outputs. The list of shortcomings is framed in terms of comprehensibilty and readability and aesthetic criteria like elegance, focussing on the gains that human mathematicians would like to draw from the material. Open AI may consider these humans concerns as irrelevant for judging the performance of their LLMs, but this is the wrong attitude: The problems actually indicate the inefficiency of the proof-finding and formalizing methods used by LLMs, obscured by their sheer computational power, but limiting their performance in the longer term. What exactly is an efficient way to find proofs and formalize them, and how to detect such a way, is still very vague and unclear at the moment. But a “sociology of mathematical knowledge”, data mining large corpuses of formalized mathematics for the interaction of different parts of mathematics starting from theorems, definition, examples up to whole theories, is emerging (see [Aks+26], [BDF26]) and will help to identify efficient procedures. 
+
+The Use of LLMs in Mathematics and Disclaimer. Fuelled by Open AI’s continued outpouring of proof announcements for smaller and bigger conjectures the debate rages in the mathematical community on how to react to the onslaught of Large 6 THOMAS ECKL 
+
+Language Models: Ignore it? Even actively denounce it? Or embrace it, and use it to produce new results, or at least digest the published material and apply it to new questions? This article suggests standards for the latter approach, and es-pecially for the handling of Lean formalizations. In principle, this includes their improvement and even rebuild from scratch to make them comply with the stan-dards for Lean projects provided by the Mathlib community, maintainability, right divison of material into files, APIs for new definitions, and more [Matb] — it has not happened yet for the formalization of Nagata’s Conjecture. The article does not suggest that enforcing these standards will solve all the problems caused by the work of LLMs in mathematics. But it is built on the belief that already the use of published material is limiting or even damaging to mathematics if the standards are not met. Ironically, this article, and all the investigations in the Open AI material, were written and carried out without using any kind of Large Language Models, except a few AI supported web searches and the production of the figures. 1. Open AI’s Proof 
+
+1.1. First Steps. For a natural number r ≥ 10 set 
+
+Ur := (p1, . . . , p r ) ∈ (P2
+
+> C
+
+)r : pi̸ = pj for all i̸ = j ,
+
+a Zariski-open subset of ( P2
+
+> C
+
+)r . A very general choice of points p1, . . . , p r ∈ P2 
+
+> C
+
+is made in this set Ur .Plane algebraic curves C ⊆ P2 
+
+> C
+
+of degree d can be seen as elements of the linear system |dL | = PH0(P2
+
+> C
+
+, OP2 
+
+> C
+
+(d)), where L ⊆ P2 
+
+> C
+
+is a line. Their multiplicities mult pC
+
+in a point p ∈ P2 
+
+> C
+
+can be calculated as the order of the first non-vanishing term in the Taylor expansion around p of a homogeneous polynomial F ∈ H0(P2
+
+> C
+
+, OP2 
+
+> C
+
+(d)) representing C. Vanishing of terms in the Taylor expansion around a point is a linear condition on the coefficients of a homogeneous polynomial, so the set 
+
+|dL ; m1p1, . . . , m r pr |
+
+of plane algebraic curves C ⊆ P2 
+
+> C
+
+of degree d with mult pi C ≥ mi, i = 1 , . . . , r, 
+
+is a linear system in |dL |, that is, the projectivization of a C-vector subspace 
+
+L(d; m1p1, . . . , m r pr ) ⊆ H0(P2
+
+> C
+
+, OP2 
+
+> C
+
+(d)). Thus, we can reformulate Nagata’s Conjecture as follows: 
+
+Theorem 1.1. For r ≥ 10 there exists a countable union Er of Zariski-closed subsets of Ur with complement Ur \ Er̸ = ∅ such that for all (p1, . . . , p r ) ∈ Ur \ Er
+
+the linear system |dL ; m1p1, . . . , m r pr | is empty if 
+
+d√r ≤ m1 + · · · + mr .
+
+There are obvious candidates for the countably many Zariski-closed subsets of 
+
+Ur whose union is Er : Set 
+
+Ad,m := {(p1, . . . , p r ) ∈ Ur : ∃ 0̸ = F ∈ L(d; m1p1, . . . , m r pr )}
+
+for each d ∈ Z>0 and m = ( m1, . . . , m r ) ∈ (Z≥0)r .
+
+Lemma 1.2 (= [Ope26a, Lem.2.1]) . The Ad,m are Zariski-closed subsets of Ur .NAGATA’S CONJECTURE: OPEN AI’S PROOF AND FORMALIZATION 7
+
+Proof. We show this on Zariski-open affine subsets Ur,L ⊆ Ur covering Ur and collecting all tuples ( p1, . . . , p r ) such that no pi lies on the line L ⊆ P2
+
+> C
+
+.Choose homogeneous coordinates [ X : Y : Z] of P 2 
+
+> C
+
+such that L = {Z = 0 }.Then any F ∈ H0(P2
+
+> C
+
+, OP2 
+
+> C
+
+(d)) is a C-linear combination of monomials 
+
+xayb, 0 < a, b, a + b ≤ d, 
+
+where x = XZ , y = YZ are affine coordinates on P2 
+
+> C
+
+− L. The Taylor series expansions of F around the points pi = ( xi, y i), obtained by replacing x with ( x − xi) + xi and 
+
+y with ( y − yi) + yi in F and expanding, have coefficients that are linear expressions in the  d+2 
+
+> d
+
+ coefficients of the xayb, and the coefficients of the linear expressions are integral polynomials in the coordinates xi, y i.
+
+F has multiplicity ≥ mi in pi exactly if all the coefficients in the Taylor series expansion around pi vanish up to order mi − 1, a condition algebraic in the affine coordinates of pi. Thus, Ur,L ∩ Ad,m ⊆ Ur,L is a Zariski-closed subset. □
+
+Then Er is the union of all the Ad,m that are proper subsets Ur , and we obtain another reformulation of Nagata’s Conjecture: 
+
+Theorem 1.3. Ad,m ⫋ Ur if d√r ≤ m1 + · · · + mr .
+
+This is what we show in the end, and as a first step we reduce to the case where all the mi are equal, setting Ad,m,r := Ad, (m,...,m ):
+
+Proposition 1.4 (= [Ope26a, Lem.2.1]) . Ad,m = Ur implies Ard,m 1+··· +mr ,r = Ur .Proof. Shift m cyclically to 
+
+m(j) = ( m(j)1 , . . . , m (j) 
+
+> r
+
+) = ( mj , m j+1 , . . . , m r , m 1, . . . , m j−1), j = 1 , . . . , r. 
+
+If Ad,m = Ur , cyclic shifts of each ( p1, . . . , p r ) also are in Ad,m = Ur . Hence for each shift, there exists 0 ̸ = F (j) ∈ H0(P2
+
+> C
+
+, OP2 
+
+> C
+
+(d)) with mult pi F (j) ≥ m(j) 
+
+> i
+
+. Take 
+
+F =
+
+> r
+
+Y
+
+> j=1
+
+F (j) ∈ H0(P2
+
+> C
+
+, OP2 
+
+> C
+
+(rd )); we have mult pi F ≥ m(1)  
+
+> i
+
++ · · · + m(r) 
+
+> i
+
+= m1 + · · · + mr
+
+and consequently each ( p1, . . . , p r ) is in Ard,m 1+··· +mr ,r . □
+
+Then the reduction is possible, because d√r ≤ m1 +· · · +mr implies rd ≤ √rrm ,for m = m1 + · · · + mr .
+
+Remark 1.5 (= [Ope26a, Cor.6.1]) . Nagata’s Conjecture over C implies Nagata’s Conjecture stated over arbitrary uncountable fields K of characteristic 0. For r ≥ 10, let Ur (K) be the Zariski-open subset of tuples of K-points in (P2
+
+> K
+
+)r such that pi̸ = pj for all i̸ = j, and construct Zariski-closed subsets 
+
+A(r)
+
+> d,m
+
+(K) ⊆ Ur (K) as above for d ∈ Z>0, m = ( m1, . . . , m r ) ∈ Zr
+
+> ≥0
+
+, but with polynomials F ∈ H0(P2
+
+> K
+
+, OP2 
+
+> K
+
+(e)). By construction, the equations cutting out A(r)
+
+> d,m
+
+(K) are Q-polynomials in the (homogeneous) K-coordinates of the pi. Thus, a tuple ( p1, . . . , p r ) ∈ Ur (K) whose homogeneous K-coordinates are algebraically independent over Q does not lie in any A(r)
+
+> d,m
+
+(K) for which A(r) 
+
+> d,m
+
+⫋ Ur . Hence the latter implies A(r)
+
+> d,m
+
+(K) ⫋ Ur (K), since such tuples exist for uncountable fields K.8 THOMAS ECKL 
+
+Thus, Nagata’s Conjecture over K, in the form of Thm. 1.3, can be deduced from Nagata’s Conjecture over C.1.2. Ciliberto-Miranda’s Degeneration Method. We now explain how the Ciliberto-Miranda degeneration method as outlined in [CM98] works, so that later on, we only need to describe the input data and deduce the requested conclusion from the general framework. We first note that instead of studying the incomplete linear system 
+
+|dL ; m1p1, . . . , m r pr | we can blow up P2 
+
+> C
+
+in p1, . . . , p r , obtain the smooth com-plex surface π : Bl p1,...,p r (P2
+
+> C
+
+) → P2 
+
+> C
+
+containing the exceptional divisors Ei over pi,
+
+i = 1 , . . . , r , and consider the complete linear system of global sections of the line bundle L(dπ ∗L − Pri=1 miEi). Since 
+
+π∗L(dπ ∗L −
+
+> r
+
+X
+
+> i=1
+
+miEi) = OP2 
+
+> C
+
+(d) ⊗
+
+> r
+
+O
+
+> i=1
+
+OP2 
+
+> C,p i
+
+/mmi 
+
+> pi
+
+,
+
+there is a natural isomorphism 
+
+PH0(Bl p1,...,p r (P2
+
+> C
+
+), L(dπ ∗L −
+
+> r
+
+X
+
+> i=1
+
+miEi)) ∼= |dL ; m1p1, . . . , m r pr |
+
+induced by the push forward π∗.The first input to the method is a smooth plane algebraic curve B ⊆ P2
+
+> C
+
+. If B
+
+has degree k a line L ⊆ P2 
+
+> C
+
+intersects B in a divisor LB on B of degree k whose associated line bundle is OB (1). The normal bundle NB/ P2 
+
+> C
+
+is ∼= OB (k). If we blow up B in the central fiber P2 
+
+> C
+
+× { 0} of the family p : P2 
+
+> C
+
+× A1 
+
+> C
+
+→ A1
+
+> C
+
+we obtain a family π : X → P2 
+
+> C
+
+× A1 
+
+> C
+
+whose generic fiber Xt ∼= P2
+
+> C
+
+, t ∈ A1 
+
+> C
+
+− { 0},and whose central fiber X0 over 0 ∈ A1 
+
+> C
+
+consists of the strict transform PB ∼= P2
+
+> C
+
+of P2 
+
+> C
+
+× { 0} and the exceptional divisor EB ∼= P(IB×{ 0}/I 2
+
+> B×{ 0}
+
+) which is a ruled surface over B, by [Har77, p. II.8.24]. Now, (IB×{ 0}/I 2
+
+> B×{ 0}
+
+)∨ = NB×{ 0}/P2 
+
+> C×A1
+> C
+
+= TP2 
+
+> C×A1
+> C
+
+|B×{ 0}/TB×{ 0} == (q∗TP2 
+
+> C
+
+⊕ p∗TA1 
+
+> C
+
+)|B×{ 0}/q ∗TB ⊕ 0 ∼= NB/ P2 
+
+> C
+
+⊕ O B ,
+
+where q : P2 
+
+> C
+
+× A1 
+
+> C
+
+→ P2 
+
+> C
+
+is the projection to the first factor. The isomorphism shows that the first summand parametrizes normal vectors to B tangent to P2 
+
+> C
+
+×{ 0}
+
+whereas the second summand parametrizes normal vectors to B tangent to q-fibers. Consequently, the surjection 
+
+NB/ P2 
+
+> C
+
+⊕ O B → O B
+
+corresponds to the intersection PB ∩ EB on the ruled surface EB = P(NB/ P2 
+
+> C
+
+⊕ O B ). On the other hand, 
+
+EB = P(NB/ P2 
+
+> C
+
+⊕ O B ) ∼= P(OB ⊕ N ∨
+
+> B/ P2
+> C
+
+) ∼= P(OB ⊕ O B (−k)) ,
+
+hence in the notation of [Har77, p. V.2.8.1] the surjection corresponds to the section 
+
+C0 with OEB (C0)|C0
+
+∼= OB (−k) and C0.C 0 = −k2.The complement EB − C0 is the (geometric) line bundle V(N ∨
+
+> B/ P2
+> C
+
+) over B as-sociated to the invertible sheaf N ∨
+
+> B/ P2
+> C
+
+(see [Har77, Ex.II.5.18]). The projection 
+
+NB/ P2 
+
+> C
+
+⊕ O B → N B/ P2 
+
+> C
+
+corresponds to its zero section H ⊆ V(N ∨
+
+> B/ P2
+> C
+
+); as a divi-sor on EB we have H ∼ C0 + kπ ∗ 
+
+> B
+
+LB (see [Har77, Prop.V.2.9]). The projection NAGATA’S CONJECTURE: OPEN AI’S PROOF AND FORMALIZATION 9
+
+NB/ P2 
+
+> C
+
+⊕O B → N B/ P2 
+
+> C
+
+also defines an affine coordinate wH on all fibers of V(N ∨
+
+> B/ P2
+> C
+
+)vanishing in H.
+
+Lemma 1.6. For any d ∈ Z>0 a non-zero section 
+
+F ∈ H0(EB , π ∗ 
+
+> B
+
+OB (dL B ) ⊗ O EB (
+
+ dk
+
+
+
+C0)) 
+
+on the ruled surface EB can be written as 
+
+F |EB −C0 =
+
+⌊ dk ⌋X
+
+> j=0
+
+fj wjH , f j ∈ H0(B, OB (d − jk )) , j = 0 , . . . , 
+
+ dk
+
+
+
+when restricted to EB − C0.Proof. The vanishing locus of F intersects each fiber of EB → B in  dk
+
+ points, counted with multiplicity. Thus F intersects each fiber of EB − C0 → B in at most  dk
+
+ points, which can be considered as the zeros of a polynomial of degree 
+
+≤  dk
+
+ in the affine coordinate wH . Locally, the coefficients of these polynomials extend to rational functions on open subsets of B, which glue to a global section of 
+
+OB (d − jk ), since wH vanishes on H ∼ C0 + kπ ∗ 
+
+> B
+
+LB . □
+
+Line bundles on PB ∼= P2 
+
+> C
+
+are isomorphic to OP2 
+
+> C
+
+(d), with OP2 
+
+> C
+
+(d)|B = OB (d), 
+
+d ∈ Z. Line bundles on EB are isomorphic to OEB (aC 0 + π∗ 
+
+> B
+
+b), where b is a divisor on B, with 
+
+OEB (aC 0 + π∗ 
+
+> B
+
+b)|C0 = OB (−ka + b).
+
+Then line bundles on the central fiber X0 = PB ⊔ EB are pairs of line bundles on 
+
+PB and EB that are isomorphic when restricted to B = PB ∩ EB = C0 and hence of the form 
+
+OPB (−ka + b) ⊔ O EB (aC 0 + bπ ∗ 
+
+> B
+
+LB ), a, b ∈ Z.
+
+PB ⊆ X is a Cartier divisor with OX (PB )|EB = OEB (PB ∩ EB ) = OEB (C0) and 
+
+OX (PB )|PB = OPB (−k), since OX (PB )|C0 = OEB (C0)|C0 = OB (−k), and all line bundles on PB are isomorphic to OPB (l) for some l ∈ Z.Setting OX (d, a ) := π∗OP2 
+
+> C×A1
+> C
+
+(d) ⊗ O X (( d − a)PB ), we conclude: 
+
+• O X (d, a )|Xt = OXt (d) for t̸ = 0, 
+
+• O X (d, a )|PB = OPB (d) ⊗ O PB (( a − d)k), and 
+
+• O X (d, a )|EB = π∗ 
+
+> B
+
+OB (dL B ) ⊗ O EB (( d − a)C0). The second input is a family Z ⊆ X of 0-dimensional subschemes flat over A1
+
+> C
+
+such that for t̸ = 0, the fiber Zt := Z |Xt is supported in a set of r distinct points 
+
+p1,t , . . . , p r,t ∈ P2
+
+> C
+
+, and the central fiber Z0 := Z |X0 is a 0-dimensional subscheme of X0 = PB ∪ EB , of the same length as the Zt, t̸ = 0. By the universal property of blow ups ([Har77, Thm.II.7.17]) the blow up eπ : fX := Bl Z (X ) → X of X
+
+in center Z is the irreducible and reduced family whose fibers are the blow ups 
+
+eXt := Bl Zt (Xt) of the Xt in centers Zt, and which is flat over A1 
+
+> C
+
+by [Har77, Prop.III.9.8]. The exceptional divisor eE ⊆ fX of the blow up eπ restricts to the exceptional divisors eEt on the fibers eXt; in particular, eEt = Sri=1 eEt,i , the union of the exceptional divisors over the 0-dimensional subschemes Zt,i supported in the 
+
+pi,t ∈ Xt, for t̸ = 0. 10 THOMAS ECKL 
+
+The core of Ciliberto-Miranda’s method is now to apply the upper semicontinu-ity theorem [Har77, Thm.III.12.8] to the line bundle eπ∗OX (d, a ) ⊗ O fX (− eE), flat over A1
+
+> C
+
+:
+
+Proposition 1.7. The linear system of degree d plane algebraic curves vanishing in the subscheme Zt ⊆ P2 
+
+> C
+
+is empty for general t̸ = 0 if 
+
+H0( eX0, eπ∗ 
+
+> 0
+
+OX (d, a )|X0 ⊗ IZ0 ) = (0) .
+
+□
+
+For example, we can choose a family of points Z such that Zt consists of fat points of order mi supported in points pi,t (that is, the ideal sheaf IZt is the intersection of all the mmi 
+
+> pi,t
+
+). Then we can conclude that the linear system 
+
+|dL ; m1p1,t , . . . , m r pr,t | = ∅ for general t̸ = 0 if H0( eX0, eπ∗ 
+
+> 0
+
+OX (d, a )|X0 ⊗IZ0 ) = (0), and in that case A(r) 
+
+> d,m
+
+⫋ Ur for m = ( m1, . . . , m r ). 
+
+Remark 1.8 . The Open AI manuscript shows upper semicontinuity in each appli-cation of the method directly, by constructing the limits of sections explicitly. This may look like providing additional information, but the whole point of the method is to show that such limits cannot exist. Thus, the “constructive” approach leads to unnecessary proofs by contradiction. 1.3. The Square Case. (= [Ope26a, Prop.2.3].) We will now show Nagata’s Conjecture for a square number r = k2, k ≥ 4, of points, in the form of Thm. 1.3, with m = ( m, . . . , m ) and d ≤ km , by applying Ciliberto-Miranda’s method. Choose a smooth plane algebraic curve B ⊆ P2 
+
+> C
+
+of degree k. Since k ≥ 4, the genus of B is ≥ 1. Fix r − 1 distinct points a1, . . . , a r−1 on B and let a last one 
+
+a vary on B with a̸ = ai, i = 1 , . . . , r − 1. Then a 7 → O B (a) defines an injective map B → Pic 1(B) because OB (a) ∼= OB (a′) is equivalent to OB (a − a′) ∼= OB , and this is only possible on curves of genus 0, that is, rational curves. Therefore the line bundles NB/ P2 
+
+> C
+
+(− Pr−1 
+
+> i=1
+
+ai − a) are in 1-to-1 correspondence with the points in B − { a1, . . . , a r−1}, an uncountable set. On the other hand, torsion points on an abelian variety like Pic 0(B), or more generally on complex tori, are countable, and thus we can choose r distinct points a1, . . . , a r ∈ B such that the line bundle 
+
+NB/ P2 
+
+> C
+
+(− Pri=1 ai) of degree 0 is non-torsion. Let GB ∈ C[X, Y, Z ] be a homogeneous polynomial cutting out B. Consider the short exact sequence 0 → O P2
+
+> C
+> ·GB
+
+−→ O P2 
+
+> C
+
+(k) → O B (k) = NB/ P2 
+
+> C
+
+→ 0.
+
+Since H1(P2
+
+> C
+
+, OP2 
+
+> C
+
+) = 0, we have 
+
+h0(B, NB/ P2 
+
+> C
+
+) = 
+
+k + 2 2
+
+
+
+− 1 = k2 + 3 k
+
+2 < k 2 = r, 
+
+since k ≥ 4. Consequently, the evaluation map ev : H0(B, NB/ P2 
+
+> C
+
+) →
+
+> r
+
+M
+
+> i=1
+
+NB/ P2
+
+> C,a i
+
+of global sections of the normal bundle NB/ P2 
+
+> C
+
+into the k2-dimensional C-vector space Lri=1 NB/ P2 
+
+> C,a i
+
+of normal tangent vectors at ai ∈ B ⊆ P2 
+
+> C
+
+cannot be surjective. NAGATA’S CONJECTURE: OPEN AI’S PROOF AND FORMALIZATION 11 
+
+Choose a vector ( qi)i̸ ∈ Im( ev ) with all qi̸ = 0, and construct a flat family of points p1,t , . . . , p r,t , t ∈ A1
+
+> C
+
+, such that pi, 0 = ai, i = 1 , . . . r . This is possible for example by choosing the pi,t on the line through ai tangent to the normal direction indicated by qi. If we blow up P2 
+
+> C
+
+× A1 
+
+> C
+
+in B × { 0} and identify fibers Xt of the blow up X with P2 
+
+> C
+
+away from t = 0, the points pi,t tend to the qi ∈ EB − C0 for 
+
+t → 0, in the notation of 1.2. Note that πB (qi) = ai, i = 1 , . . . , r . Letting Zt be the union of fat points of order m supported in p1,t , . . . , p r,t ∈ Xt for t̸ = 0 and Z0
+
+the union of fat points of order m supported in q1, . . . , q r ∈ EB − C0 we obtain a flat family Z of points in X .Now apply the Ciliberto-Miranda method: Setting a := d −  dk
+
+ in Prop. 1.7 it remains to show that every global section 
+
+F ∈ H0( eX0, eπ∗ 
+
+> 0
+
+OX (d, d −
+
+ dk
+
+
+
+)|X0 ⊗ IZ0 )that vanishes with multiplicity ≥ m in each point qi ∈ EB −C0, is zero. It is enough to check this for π∗ 
+
+> B
+
+OB (dL B )⊗O EB ( dk
+
+ C0)): Sections on X0 are unions of sections on PB and EB coinciding on B, and the restriction to PB is OP2 
+
+> C
+
+(d −  dk
+
+ · k) whose only global section vanishing in B is 0 because d −  dk
+
+ · k < k = deg B.By Lem. 1.6, we know that each section F of π∗ 
+
+> B
+
+OB (dL B ) ⊗ O EB ( dk
+
+ C0)) can be written as 
+
+F |EB −C0 =
+
+⌊ dk ⌋X
+
+> j=0
+
+fj wjH
+
+when restricted to EB − C0, where fj ∈ H0(B, OB (d − jk )) for j = 0 , . . . ,  dk
+
+
+
+and wH is the affine coordinate on the geometric line bundle V(N ∨
+
+> B/ P2
+> C
+
+) = EB − C0
+
+induced by H. We can show that all the fj and hence F are zero. If j < m and fj+1 , . . . , f ⌊ dk ⌋ = 0, take the affine coordinate wH in fiber direction and an arbitrary coordinate along B to calculate the partial derivative as 
+
+∂j
+
+∂w jH
+
+F = j!fj ,
+
+by definition of j. Therefore, mult qi F ≥ m implies mult ai fj ≥ m − j for all 
+
+i = 1 , . . . , r . We also have deg OB (d − kj ) = k · (d − kj ) ≤ k2(m − j) = r(m − j),
+
+hence deg OB (d − kj ) = r(m − j) and d = km . Thus, fj must be a section of 
+
+OB (k(m − j))( −(m − j)
+
+> r
+
+X
+
+> i=1
+
+ai) = 
+
+"
+
+NB/ P2 
+
+> C
+
+(−
+
+> r
+
+X
+
+> i=1
+
+ai)
+
+#⊗(m−j)
+
+.
+
+Since NB/ P2 
+
+> C
+
+(− Pri=1 ai) is a non-torsion line bundle of degree 0 by the choice of the 
+
+ai and OB is the only line bundle of degree 0 with a non-zero section, we conclude 
+
+fj = 0. If j = m, that is,  dk
+
+ = m, we have that fm ∈ H0(B, OB ) is a constant, and 
+
+F |NB/ P2 
+
+> C
+> ,a i
+
+= fm · (wH − qi)m
+
+for all i = 1 , . . . , r . Comparing coefficients, we see that fm−1(ai) = −mf m · qi. The choice of the qi and fm−1 ∈ H0(B, NB/ P2 
+
+> C
+
+) imply that fm = 0. 12 THOMAS ECKL 
+
+1.4. A Weaker Bound for the Non-Square Case. (= [Ope26a, Prop.2.4].) If 
+
+d ≤ 3m we can show Ad,m,r ⫋ Ur for an aribitrary number of points r ≥ 10. This time, we choose a smooth plane cubic curve B ⊆ P2 
+
+> C
+
+and 10 distinct points 
+
+a1, . . . , a 10 ∈ B, completing them with r − 10 distinct points away from B to r
+
+distinct points on P2
+
+> C
+
+.As in 1.3 we can find 10 points q1, . . . , q 10 ∈ EB − C0 ⊆ X0 ⊆ X , the blow up of P2 
+
+> C
+
+× A1 
+
+> C
+
+in B × { 0}, such that πB (qi) = ai, i = 1 , . . . , 10, but the qi do not form a vector ( qi)i in the image of the evaluation map ev : H0(B, NB/ P2 
+
+> C
+
+) →
+
+> 10
+
+M
+
+> i=1
+
+NB/ P2 
+
+> C,a i
+
+.
+
+Again as in 1.3, it is enough to show that every global section 
+
+F ∈ H0(EB , π ∗ 
+
+> B
+
+OB (dL B ) ⊗ O EB (
+
+ d
+
+3
+
+
+
+C0)) that vanishes with multiplicity ≥ m in each point qi ∈ EB − C0, is zero: The restriction of eπ∗ 
+
+> 0
+
+OX (d, d −  dk
+
+)|X0 ) to PB is OP2 
+
+> C
+
+(d −  d
+
+> 3
+
+ · 3) whose only global section vanishing in B is 0 because as before d −  d
+
+> 3
+
+ · 3 < 3 = deg B. As before, F
+
+can be written as 
+
+F |EB −C0 =
+
+⌊ d 
+
+> 3
+
+⌋X
+
+> j=0
+
+fj wjH
+
+when restricted to EB − C0, where fj ∈ H0(B, OB (d − 3j)) for j = 0 , . . . ,  d
+
+> 3
+
+ and 
+
+wH is the affine coordinate on the geometric line bundle V(N ∨
+
+> B/ P2
+> C
+
+) = EB − C0
+
+induced by H, and we can show that all the fj and hence F are zero. First assume that d < 3m, hence  d
+
+> 3
+
+ < m . If fj+1 , . . . , f ⌊ d 
+
+> 3
+
+⌋ = 0, we still have 
+
+∂j
+
+∂w jH
+
+F = j!fj ,
+
+by definition of j. Therefore, mult qi F ≥ m implies mult ai fj ≥ m − j for all 
+
+i = 1 , . . . , 10. We also have deg OB (d − 3j) = 3 · (d − 3j) ≤ 9( m − j) < 10( m − j) ≤
+
+> 10
+
+X
+
+> i=1
+
+mult ai fj ,
+
+which is only possible for fj = 0. If d = 3 m, hence  d
+
+> 3
+
+ = m, then we have a constant fm ∈ H0(B, OB ) such that 
+
+F |NB/ P2 
+
+> C
+> ,a i
+
+= fm · (wH − qi)m
+
+for all i = 1 , . . . , 10. Comparing coefficients, we see that fm−1(ai) = −mf m · qi.The choice of the qi and fm−1 ∈ H0(B, NB/ P2 
+
+> C
+
+) imply that fm = 0. For j < m the vanishing of fj follows as above. 1.5. Degeneration to One Fat Point. We use Ciliberto-Miranda’s method to deduce a criterion for Ad,m,r ⫋ Ur whenever 3 m < d < √rm , for a non-square number r ≥ 10. As in 1.4 we choose a smooth plane cubic B ⊆ P2 
+
+> C
+
+and 10 distinct points 
+
+a1, . . . , a 9, a 10 on B. But this time, we assume that a1, . . . , a 9, p 10 ,t , . . . , p r,t ∈ P2
+
+> C
+
+,
+
+t̸ = 0, form an algebraic family of r points over A1 
+
+> C
+
+such that the pi,t , i = 10 , . . . , r NAGATA’S CONJECTURE: OPEN AI’S PROOF AND FORMALIZATION 13 
+
+are distinct points on a line through a10 transversal to B and all converge to a10 ,hence to a point q10 ∈ EB − C0 ⊆ X0, the central fiber of the blow up X of P2 
+
+> C
+
+× A1
+
+> C
+
+in B × { 0}, and πB (q10 ) = a10 .
+
+Lemma 1.9. Let p1,t = ( a1,t , 0) , . . . , p n,t = ( an,t , 0) ∈ { y = 0 } be n distinct points in A2 
+
+> C
+
+such that ai,t t→0
+
+−→ 0. Let mi,t = ( x − ai,t , y ) ⊆ C[x, y ] be the maximal ideal of 
+
+pi,t ∈ A2 
+
+> C
+
+and p(m) 
+
+> i,t
+
+the fat point corresponding to 
+
+mmi,t =  (x − ai,t )kyj : 0 ≤ j, k, k + j ≥ m ⊆ C[x, y ].
+
+Then the limit scheme of p(m)1,t ∪ · · · ∪ p(m) 
+
+> n,t
+
+when t → 0 is given by the ideal 
+
+I(m) 
+
+> n
+
+= ( xkyj : j ≥ m or k ≥ n(m − j)) .
+
+Proof. The 0-dimensional limit scheme must have the same length as 
+
+p(m)1,t ⊔ · · · ⊔ p(m) 
+
+> n,t
+
+, that is n ·  m+1 2
+
+. Since the ideal sheaf of p(m)1,t ⊔ · · · ⊔ p(m) 
+
+> n,t
+
+is the intersection of the ideal sheaves of p(m) 
+
+> i,t
+
+, it contains all the products (x − a1,t )k1 · · · (x − an,t )kn yj , 0 ≤ k1, . . . , k n, j, k i + j ≥ m, i = 1 , . . . , n. 
+
+The limit of such a product when t → 0 is xk1+··· +kn yj , so the ideal sheaf of the limit scheme contains I(m) 
+
+> n
+
+. But OA2
+
+> C,(0 ,0)
+
+/I (m) 
+
+> n
+
+is also of length n ·  m+1 2
+
+, hence the two ideal sheaves are the same, as claimed. □
+
+The lemma implies that r − 9 fat points of order m supported in 
+
+p10 ,t , . . . , p r,t ∈ Xt converge to a 0-dimensional subscheme Q ⊆ X0 supported in 
+
+q10 ∈ EB and described by the ideal sheaf I(m)
+
+> r−9
+
+. Thus, Q is contained in the central fiber Z0 of the scheme Z ⊆ X , flat over A1
+
+> C
+
+, obtained by taking the closure of the fibers Zt consisting of fat points of order m supported a1, . . . , a 9, p 10 ,t , . . . , p r,t , over 
+
+t = 0. The other components of Z0 are fat points of order m in PB ⊆ X0 supported in a1, . . . , a 9 ∈ PB ∩ EB .Setting a = d −  d
+
+> 3
+
+ and letting ψ : fX → X be the blow up of X in Z , we can construct the line bundle 
+
+fL := ψ∗OX (d, d −
+
+ d
+
+3
+
+
+
+) ⊗ O fX (−
+
+> 9
+
+X
+
+> i=1
+
+eEi − eE10 )on X , where eE1, . . . , eE9 are the exceptional divisors over the families of fat points supported in ai × { t} and eE10 the exceptional divisor over the family of the 
+
+p10 ,t , . . . , p r,t converging to Q ⊆ EB .Note that the universal property allows to turn around the order of blowing up (the strict transforms of) ai × { t} and B. Thus, we see that the exceptional divisor over ai × { t} parametrises the normal directions to B in ai and hence its strict transform eEi ⊆ fX intersects eEB in the πB -fiber over ai ∈ C0 ⊆ eEB .Setting P = a1 + · · · + a9, a divisor on B, the restriction of fL to the central fiber 
+
+eX0 = ePB ∪ eEB is given by 
+
+ψ∗OPB (d−3
+
+ d
+
+3
+
+
+
+)⊗O ePB (−m
+
+> 9
+
+X
+
+> i=1
+
+Ei)⊔ψ∗OEB (π∗ 
+
+> B
+
+(dL B −mP )+ 
+
+ d
+
+3
+
+
+
+C0)⊗O eEB (−E10 )where the Ei ⊆ ePB are the exceptional divisors over ai, i = 1 , . . . , 9, and E10 is the exceptional divisor over Q in eEB .14 THOMAS ECKL 
+
+A section of fL restricts to a divisor of degree 3( d − 3  d
+
+> 3
+
+ − 3m) on ePB ∩ eEB ∼= B,hence the restriction to ePB is the pullback of a section in OPB (d − 3  d
+
+> 3
+
+ − 3m)vanishing in the ai with multiplicity ≥ m. Since 
+
+d − 3
+
+ d
+
+3
+
+
+
+− 3m < 3 − 3m ≤ 0,
+
+this section must be 0. Therefore, Prop. 1.7 implies that Ad,m,r ⫋ Ur if every global section 
+
+F ∈ W B := H0(EB , OEB (π∗ 
+
+> B
+
+(dL B − mP ) + 
+
+ d
+
+3
+
+
+
+C0)) that vanishes in Q is 0. Let σP ∈ H0(B, OB (P )) be a non-zero section vanishing in P . It exists because deg B = 3, hence g(B) = 1. For j = 0 , 1, . . . ,  d
+
+> 3
+
+ set 
+
+Vj := 
+
+ H0(B, OB (( d − 3j)LB − (m − j)P )) if 0 ≤ j ≤ m, σj−mP H0(B, OB (( d − 3j)LB )) if m < j ≤  d
+
+> 3
+
+ .
+
+As before, F ∈ W B can be written as 
+
+F |E−C0 =
+
+⌊ d 
+
+> 3
+
+⌋X
+
+> j=0
+
+gj wjH ,
+
+where gj ∈ Vj and wH is the affine coordinate induced by H.Scaling wH (q10 ) = 1 and choosing coordinates a10 ex, e y = wH around 
+
+q10 ∈ π−1 
+
+> B
+
+(a10 ), we can write 
+
+F = HF (x, y ) = 
+
+⌊ d 
+
+> 3
+
+⌋X
+
+> j=0
+
+gj (a10 ex)ejy .
+
+Setting I := (u, v ) ∈ Z2 : 0 ≤ v < m, 0 ≤ u < (r − 9)( m − v) we obtain a C-linear map 
+
+JB : WB → CI , F 7 →
+
+ ∂u
+
+∂x u
+
+∂v
+
+∂y v HF (x, y )
+
+
+
+> (u,v )∈I
+
+.
+
+Lemma 1.10 (= [Ope26a, Lem.4.1]) . Ad,m,r ⫋ Ur if JB : WB → CI is injective. Proof. F ∈ W B vanishes in Q if F ∈ ker( JB ). □
+
+1.6. Theta Functions. We will check the injectivity of JB : WB → CI by fixing a basis of the C-vector space WB and calculating the rank of the matrix describing the C-linear map JB in terms of this basis (and the standard basis of CI ). Basis vectors of WB are global sections of line bundles on the smooth elliptic curve B,and we will represent them by theta functions .The theory of theta functions is classical (see e.g. [Mum83]) and extensive, but only their definition and representation by Laurent series is used, invoking on the way several classical convergence criteria for series and infinite products from the theory of functions in one complex variable (see e.g. [FL92]). Specific choices of the available parameters, including the smooth elliptic curve 
+
+B and the points ai, . . . , a 10 ∈ B, make the calculation of the rank of the matrix describing JB easier. In particular, let τ ∈ (0 , 1) and consider the elliptic curve 
+
+Eτ = C/2πi · Z + log τ · Z,NAGATA’S CONJECTURE: OPEN AI’S PROOF AND FORMALIZATION 15 
+
+the quotient of C by the action of the lattice 2 πi · Z + log τ · Z. The quotient map factorizes through the exponential covering map C z7 →ez
+
+−→ C∗ and 
+
+πτ : C∗ = C/2πi · Z → Eτ = C∗/τ Z,
+
+the quotient map of C∗ by the Z-action generated by z 7 → τ · z. Note that every such elliptic curve Eτ can be embedded as a smooth plane algebraic curve of degree 3 in P2 
+
+> C
+
+(see [FL92, p. VII.8]), hence all the Eτ are possible choices for B.For n ∈ Z, γ ∈ C∗ a line bundle Dτ (n, γ ) on Eτ can be constructed as quo-tient of the trivial line bundle ep : C∗ × C → C by the Z-action generated by (z, t ) 7 → (τ z, γz −nt). The quotient map descends to πτ :
+
+C × C∗ Dτ (n, γ )
+
+C∗ Eτ . 
+
+> eppπτ
+
+Let U, V ⊆ C∗ be open subsets such that 
+
+πτ |U : U → Eτ and πτ |V : V → Eτ
+
+are embeddings. Then 
+
+πU (n, γ ) : U × C ∼=
+
+−→ p−1(πτ (U )) and πV (n, γ ) : V × C ∼=
+
+−→ p−1(πτ (V )) are trivialisations over πτ (U ) and πτ (V ). If x ∈ πτ (U ) ∩ πτ (V ) with xU ∈ U ,
+
+xV ∈ V and πτ (xU ) = x = πτ (xV ), then xV = τ kxU for some k ∈ Z. Then the transition map around x with respect to the trivializations over U and V as above is given by (xU , t ) 7 → (xV , γ −kxnk U t).
+
+By combining the transition maps we obtain an isomorphism 
+
+Dτ (n, γ ) ⊗ Dτ (n′, γ ′) ∼= Dτ (n + n′, γγ ′).
+
+Global sections of Dτ (n, γ ) correspond bijectively to holomorphic functions 
+
+f : C∗ → C satisfying 
+
+f (τ z ) = γz −nf (z).
+
+These are exactly the theta functions of level n, with multiplier γ.
+
+Lemma 1.11 (= [Ope26a, Lem.3.3]) . If the not necessarily distinct points 
+
+p1, . . . , p n ∈ Eτ are represented by a1, . . . , a n ∈ C∗ then there is a global section 
+
+στ ;p1,...,p n of D(n, (−1) n Qni=1 ai), with zeros exactly in the pi, of multiplicity equal to the number of times that pi appears among the p1, . . . , p n.Proof. The infinite products in Θτ (z) := 
+
+> ∞
+
+Y
+
+> k=0
+
+(1 − τ kz)
+
+> ∞
+
+Y
+
+> k=1
+
+(1 − τ k/z )converge for z ∈ C∗: Since τ ∈ (0 , 1) by assumption and |log(1 + u)| ≤ 43 |u| for 
+
+u close enough to 0, the two series P∞ 
+
+> k=0
+
+log(1 − τ kz) and P∞ 
+
+> k=1
+
+log(1 − τ k/z )converge. Since Θτ (τ z ) = 
+
+> ∞
+
+Y
+
+> k=0
+
+(1 − τ k+1 z)
+
+> ∞
+
+Y
+
+> k=1
+
+(1 − τ k−1/z ) = Θ τ (z) · 1 − 1
+
+> z
+
+1 − z = −z−1Θτ (z),16 THOMAS ECKL 
+
+the holomorphic function Θ τ : C∗ → C corresponds to a global section of Dτ (1 , −1) with exactly one simple zero in the point of Eτ represented by 1. Then Θτ
+
+
+
+τ · za
+
+
+
+= Θ τ
+
+ za
+
+
+
+· (−a · z−1)implies that z 7 → Θτ
+
+  za
+
+ corresponds to a global section of Dτ (1 , −a) with exactly one simple zero in the point of Eτ represented by a.Taking tensor products shows the claim. □
+
+Consequently, for every η ∈ C∗ and embedding Eτ ⊆ P2
+
+> C
+
+, we have 
+
+Dτ (3 , η ) ∼= OEτ (1) .
+
+Proposition 1.12 (= [Ope26a, Prop.3.2]) . H0(Eτ , D τ (n, γ )) = n for n > 0.Proof. Holomorphic functions f : C∗ → C have a unique Laurent series expansion 
+
+f (z) = P 
+
+> ν∈Z
+
+cν zν (apply [FL92, Satz.VI.1.1] with r = 0 and R = ∞). The functional equation that makes f into a global section of Dτ (n, γ ) implies for the Laurent series that 
+
+f (τ z ) = X
+
+> ν∈Z
+
+cν τ ν zν = X
+
+> ν∈Z
+
+γc ν zν−n = γz −nf (z),
+
+hence cν τ ν = γc ν+n, that is cν+n = γ−1τ ν cν and cν−n = γτ n−ν cν .Thus, n successive Laurent series coefficients uniquely determine the complete Laurent series expansion of f . Conversely, any choice of n successive coefficients yields a converging Laurent series, by using the recursion: For a constant C > 0, 
+
+|cν+kn | = |γ−kτ kν +nk (k−1) /2cν | = |γ|−k exp(log τ (kν + nk (k − 1) /2) ≤ exp( −Ck 2),
+
+and the usual convergence criteria can be applied to both the principal part (k → −∞ ) and the regular part ( k → ∞ ) of the Laurent series. Thus, the vector space of global sections of Dτ (n, γ ) corresponds to an n-dimensional complex vector space of Laurent series. □
+
+We fix further parameters: The points a1, . . . , a 9, a 10 ∈ C∗ are determined by real numbers 0 < x 1 < · · · < x 9 < x 0 := 12 such that P9
+
+> i=1
+
+(x0 − xi) is sufficiently small, by setting ai := τ xi , i = 1 , . . . , 9, and a10 = τ x0 . If pi ∈ Eτ are the points represented by the ai, we set Pτ := P9 
+
+> i=1
+
+pi, and Lem. 1.11 yields a global section 
+
+σPτ := στ ;p1,...,p 9 of OEτ (Pτ ) ∼= Dτ (9 , −τ P9  
+
+> i=1 xi
+
+). We also choose a multiplier for OEτ (1) ∼= Dτ (3 , −τ η ) as 
+
+η := 13 (
+
+> 9
+
+X
+
+> i=1
+
+xi + 3( √r − 3)) .
+
+Then OEτ (3) ⊗ O Eτ (−Pτ ) ∼= Dτ (0 , τ 3( √r−3) ). To find a basis of Wτ := WEτ , we need a basis of sections of 
+
+H0(Eτ , OEτ (d−3j)⊗O Eτ (−(m−j)Pτ ) = H0(Eτ , OEτ (d−3m)⊗O Eτ (3 LEτ −Pτ )⊗(m−j))and multiply them with wjH , for 0 ≤ j ≤ m, and we need a basis of sections of 
+
+H0(Eτ , OEτ (d − 3j)) and multiply them with σj−mPτ wjH , for m < j ≤  d
+
+> 3
+
+. (The arguments follow [Ope26a, Lem.4.2 & Prop.4.3]). NAGATA’S CONJECTURE: OPEN AI’S PROOF AND FORMALIZATION 17 
+
+In the first case, we construct basis sections σ(j) 
+
+> l,τ
+
+of 
+
+Dτ (3( d − 3m), τ (d−3m)η+3( m−j)( √r−3) )as in Prop. 1.12, by setting the Laurent series coefficient cl := τ x0l, where (d − 3m)η + 3( m − j)( √r − 3) − 3( d − 3m)x0 =: lj < l ≤ lj + 3( d − 3m).
+
+In the second case, we construct basis sections σ(j) 
+
+> l,τ
+
+of Dτ (3( d − 3j), τ (d−3j)η ) as in Prop. 1.12, by setting the Laurent series coefficient cl := τ x0l, where (d − 3j)η − 3( d − 3j)x0 =: lj < l ≤ lj + 3( d − 3j),
+
+and multiply with σ⊗(j−m) 
+
+> Pτ
+
+.If  d
+
+> 3
+
+ = d 
+
+> 3
+
+, we choose σ(d/ 3) 0,τ ≡ 1 and multiply with σ⊗( d  
+
+> 3−m)
+> Pτ
+
+.The resulting basis vectors of Wτ are called Ej,l,τ .
+
+Remark 1.13 . Strictly speaking, the results above also require the use of GAGA theorems (see [Har77, App.B, Thm.2.1]), at least for elliptic curves, since we cal-culate holomorphic global sections of line bundles on them, but require algebraic sections. 1.7. Degeneration to a Nodal Cubic. In the coordinates ( τ x0 ex, e y ) around 
+
+q10 ∈ Eτ , the sections Ej,l,τ yield functions Hj,l,τ (x, y ), and the entries of the matrix describing Jτ in terms of the basis {Ej,l,τ } (and the standard basis of CI )are ∂u
+
+∂x u
+
+∂v
+
+∂y v Hj,l,τ (x, y ), (u, v ) ∈ I, 
+
+see 1.5. Thus, the matrix of Jτ is of size |I| × | S|, where 
+
+S := 
+
+> m
+
+[
+
+> j=0
+
+{(j, l ) : l ∈ Z, l j < l < l j + 3( d − 3m)} ∪ ⌊ d 
+
+> 3
+
+⌋[
+
+> j=m+1
+
+{(j, l ) : l ∈ Z, l j < l < l j + 3( d − 3j)} ∪ { (j, 0) : d = 3 j} ⊆ Z2,
+
+using the notation of 1.6. Calculating the rank of Jτ directly seems still out of reach. Instead, letting τ tend to 0 we will show that the limit matrix J0 has maximal rank, and then continuity implies that the same is true for Jτ , at least if 0 < τ ≪ 1. Geometrically, τ → 0corresponds to a degeneration of Eτ to a nodal plane cubic curve E0, and J0 can be interpreted as a linear map on a linear system of E0. This certainly is a more conceptual framework for the following calculations, but whether it simplifies them is not obvious. 
+
+Lemma 1.14. Consider the sections σPτ and σ(j) 
+
+> l,τ
+
+constructed in Sec. 1.6. Then: 
+
+(a) σPτ (τ x0 ex) τ →0
+
+−→ 1, and its derivatives with respect to x tend to 0 if τ → 0.
+
+(b) σ(j) 
+
+> l,τ
+
+(τ x0 ex) τ →0
+
+−→ elx , and its derivatives with respect to x tend to the corre-sponding derivative of elx when τ → 0.Proof. Since Θ( z) in the proof of Lem. 1.11 is holomorphic, we can derive and take limits when τ → 0 interchangeably and component-wise. The first claim follows. 18 THOMAS ECKL 
+
+For the second claim, let μj denote the exponent of the multiplier τ μj used to define the line bundle on Eτ of which σ(j) 
+
+> l,τ
+
+is a global section, and let n denote the level of the line bundle. Then 
+
+σ(j) 
+
+> l,τ
+
+(τ x0 ex) = X
+
+> k∈Z
+
+τ k(l−μj +nx 0)+ nk (k−1) /2 · ex(l+kn ).
+
+Since the series converges uniformly in τ and x, as the exponent of τ grows quadrat-ically in k for k → −∞ and k → ∞ , the series converges to the term whose 
+
+τ -exponent is 0 when τ → ∞ , that is, the term with k = 0. Hence the limit is elx .The uniform convergence also implies 
+
+∂k
+
+∂x k σ(j) 
+
+> l,τ
+
+(τ x0 ex) τ →0
+
+−→ lkelx .
+
+□
+
+Applying the lemma we see that J0 has entry lujv in column ( j, l ) ∈ S and row (u, v ) ∈ I.1.8. Interpolation of Functions on Lattice Points. To calculate the rank of a matrix whose entries are monomials evaluated in lattice points of Z2, we use the idea of Dumnicki [Dum07]: The rank is the dimension of the vector space spanned by polynomials made up of monomials in a row, interpolating the monomial values at the lattice points. This relies on the following criterion: 
+
+Lemma 1.15 (= [Ope26a, Lem.5.1]) . Let q, m ∈ Z>0 and S ⊆ Z2 a finite set. For l ∈ Z, set Nl := #( Z × { l} ∩ S) and call it the row size of S at height l.Assume Nl ≤ m and 
+
+#{l : Nl ≥ t} ≤ q(m − t + 1) for 1 ≤ t ≤ m, t ∈ Z.
+
+Then every function S → C is the restriction to S of a polynomial in 
+
+Pq,m = span C{XuY v : 0 ≤ v ≤ m, 0 ≤ u < q (m − v)} ⊆ C[X, Y ].
+
+Proof. There is nothing to show for S = ∅. If S̸ = ∅, order the heights of elements in S to l1, . . . , l n such that the row sizes N := N1, . . . , N n are non-decreasing. Then the first i rows have size ≥ Ni, and hence 
+
+i ≤ #{k : Nk ≥ Ni} ≤ q(N − Ni + 1) .
+
+Set Qi(X) := Qi−1
+
+> k=1
+
+(X − lk), where the empty product is 1. Then Qi(lk) = 0 for all 1 ≤ k < i and Qi(li)̸ = 0. Let f : S → C be a function. For each i = 1 , . . . , n , univariate polynomial interpolation iteratively yields a polynomial Pi(Y ) of degree ≤ Ni − 1 such that 
+
+Pi(j) = 
+
+"
+
+f (j, l i) − X
+
+> k<i
+
+Qk(li)Pk(j)
+
+#
+
+· Qi(li)−1 for all ( j, l i) ∈ S. 
+
+Then Qi(X)Pi(Y ) is a C-linear span of monomials XuY v with 0 ≤ v ≤ Ni − 1 < m and u ≤ i − 1 < q (m − Ni + 1) ≤ q(m − v),
+
+by assumption. Thus, 
+
+> n
+
+X
+
+> k=1
+
+Qk(X)Pk(Y ) ∈ P q,m and 
+
+> n
+
+X
+
+> k=1
+
+Qk(li)Pk(j) = f (j, l i).
+
+□NAGATA’S CONJECTURE: OPEN AI’S PROOF AND FORMALIZATION 19 
+
+Remark 1.16 . A version of this lemma was presented by Dumnicki in [Dum07, Prop.13] for specific examples, but it was generalized and made more explicit in [Eck08, Thm.2.2], which e.g. contains the condition on the row lengths. Also note that the proof of [Ope26a, Lem.5.1] contains an error when calculating the inter-polating polynomial. 
+
+Theorem 1.17 (= [Ope26a, Lem.5.2 & Lem.5.3 & Lem.5.4]) . Let S, I ⊆ Z2 be the lattice subsets defined in Sec. 1.7 and 1.5. Every function S → C is a linear combination of the functions given by the rows of the |I| × | S|-matrix J0.Proof. Set ρ := 3( √r − 3) and define the quadrilateral Dm ⊆ R2 as the convex hull of the four vertices (0 , 0) , (0 , mρ ), (m, 0) and P = ((1 + ρ/ 9) m, −ρ(1 + ρ/ 9) m) ∈ R2.
+
+The slope of the line through (0 , mρ ) and ( m, 0) is −ρ, as is the slope of the parallel line through (0 , 0) and P , and the line through ( m, 0) and P has slope −ρ − 9. (a)               
+
+> mρ
+> −mρ mP
+> slope −ρ
+> slope −ρ
+> slope −ρ−9(d/ 3,−l0)(b)
+> mρ
+> −mρ (1 + ρ/ 9)
+> m
+> (c)
+> mρ
+> −mρ (1 + ρ/ 9)
+> mtmρ −(r−9)( m−t)
+
+Figure 1.1. (a) Polygon enclosing S, (b) First Reordering, (c) Final reordering. The theorem is shown if we can prove that 
+
+S ⊆ (0 , l 0) + λ · Dm,
+
+where l0 is the lower bound for the coordinate l in the lattice points (0 , l ) ∈ S, and that λ · Dm satisfies the criterion of Lem. 1.15. For the inclusion of S and 0 ≤ j ≤ m, we have ( j, l ) ∈ S exactly if 
+
+lj < l ≤ lj + 3( d − 3m),
+
+where 
+
+lj = ( d − 3m)η + ( m − j)ρ − 3( d − 3m)x0 = −ρ · j + ( d − 3m)η + mρ − 3( d − 3m)x0.
+
+In particular, l0 = ( d − 3m)η + mρ − 3( d − 3m)x0. Since 3( d − 3m) < mρ , we have (j, l ) ∈ (0 , l 0) + Dm, and ( m, 0) ̸ ∈ S.For m < j ≤ d/ 3 we have ( j, l ) ∈ S exactly if lj < l ≤ lj + 3( d − 3j), and 
+
+lj = ( d − 3j)η − 3( d − 3j)x0 = ( −3η + 9 x0) · j + dη − 3dx 0,
+
+whereas 
+
+lj + 3( d − 3j) = ( −3η + 9 x0 − 9) · j + d(η + 3) − 3dx 0.20 THOMAS ECKL 
+
+The slope of the lower bound for this range of l, linear in j, is 3η + 9 x0 = −
+
+> 9
+
+X
+
+> i=1
+
+xi + 9 x0 − ρ, 
+
+and we can choose 0 < − P9 
+
+> i=1
+
+xi +9 x0 as small as needed. The upper and the lower bound meet in the point ( d/ 3, 0), which is contained in the interior of (0 , l 0) + Dm:This is a consequence of (1 + ρ/ 9) m > d/ 3, the fact that the slope of the lower bound is larger than the slope −ρ of the line through (0 , 0) and P , and the fact that the slope of the line through ( m, 0) and ( d/ 3, −l0) is < −ρ−9. The latter requires a sufficiently small − P9 
+
+> i=1
+
+xi + 9 x0, because then ( d − 3m)(9 + 9 x0 − P9 
+
+> i=1
+
+xi) < 3mρ 
+
+follows from ( d − 3m)9 < 3mρ .All this shows S ⊆ Dm, and since d − 3m < ρm , the vertices of Dm do not lie in 
+
+S, hence for λ < 1 sufficiently close to 1 we also have S ⊆ λ · Dm.To verify the criterion of Lem. 1.15 we “reorder” the shape λ·Dm to a rectangular triangle of height λm and base length mρ + ρ(1 + ρ/ 9) m = mρ (2 + ρ/ 9), hence with slope of hypothenuse equal to 9λ 
+
+> 18 ρ+ρ2
+
+, such that horizontal slices of λ·Dm correspond to horizontal slices of this triangle. In particular, every horizontal slice of λ · Dm
+
+has length ≤ λm < m and thus can contain at most m integral values — the first condition of Lem. 1.15 is satisfied. The second condition follows because horizontal slices in the rectangular triangle are > t over an interval on the base of length 18 ρ+ρ2 
+
+> 9λ
+
+(λm − t) = ( r − 9)( m − t/λ ). Thus, this interval contains at most ( r − 9)( m − t + 1) integers if λ < 1 is sufficiently close to 1, as required. Note that the last conclusion can only be drawn if the “reordering” of the hor-izontal slices preserves distances on the base. This is obvious for the intermediate reordering in Fig. 1.8. □
+
+Thus, the (row) rank of J0 is |S|, therefore |S| ≤ | I|, the number of rows, and since |S| is the number of columns of J0, it is the maximal possible rank. In particular, J0 is injective. 1.9. Final Steps. We can now finish off the proof of Nagata’s Conjecture, in the form of Thm. 1.3: By Sec. 1.3, it holds for square numbers r = k2 ≥ 16. Lem. 1.10 shows that it holds for non-square numbers r > 9 if we can find a smooth plane cubic curve B ⊆ P2 
+
+> C
+
+such that the linear map JB is injective. Choosing B := Eτ as in Sec. 1.6 and letting τ tend to 0, this follows from J0
+
+being injective, as implied by Thm. 1.17. 2. Open AI’s Lean Formalization 
+
+We now study the Lean formalization of Nagata’s Conjecture and its proof as provided by Open AI. The relevant .lean -files are all contained in the folder  
+
+> main/lean/OAI/AlgebraicGeometry/PlaneCurves
+
+of Open AI’s Github repository (see [Ope26b]) and only import modules among themselves or from Mathlib. 2.1. Correspondence of Conjecture and Formalized Statement. Nagata’s Conjecture is formalized as the theorem Nagata.nagata_conjecture in the file  
+
+> Nagata.lean
+
+:NAGATA’S CONJECTURE: OPEN AI’S PROOF AND FORMALIZATION 21 
+
+If we want to check whether this expression actually formalizes what we mean by Nagata’s Conjecture, specifically: the Theorem on p.1, we must scrutinize its construction and ingredients. 
+
+• First of all, the logic of the statement is correct if we assume that the telling names of the involved objects keep their promise — that must be verified next. Note that the existence of a very general point p is automatic since we work over the uncountable field C. But this information is hidden behind other notions. 
+
+• OrderedDistinctPoints r abbreviates injective maps from Fin r to  
+
+> PlanePoint
+
+, the projectivization of the complex vector space C3, en-coded as the Projectivization of the maps from Fin 3 to C in  
+
+> Configuration.lean
+
+.This is a concept from Mathlib introduced in  
+
+> LinearAlgebra.Projectivization.Basic
+
+,and the same file contains the proofs and constructions of elementary prop-erties and objects that we expect from it, for example homogeneous coordi-nates of points. In other words, Mathlib immediately presents its API, and this is the true reason why we trust in Mathlib formalizations to represent notions given in natural language, not that Mathlib is written and curated by humans. In the end, we are convinced that OrderedDistinctPoints r 
+
+formalizes r distinct points in P2
+
+> C
+
+.
+
+• IsConfigurationZariskiClosed in Configuration.lean checks whether a subset of r distinct points (and not a subset of ( P2
+
+> C
+
+)r ) consists of points whose homogeneous coordinates evaluate to 0 in finitely many multihomo-geneous polynomials. These are formalized as MultihomogeneousEquation 
+
+, a misleading term whose definition only allows for r sets of 3 variables. That certainly violates Mathlib’s insistence on generalising notions as far as possible, and the definition also lacks an API. Nevertheless, the code is correct. 
+
+• An EffectivePlaneCurve is defined in EffectiveCurves.lean as a non-empty finite collection of ideals in the ring TernaryPolynomial , an abbrevi-ation for the polynomial ring C[X, Y, Z ]. Each ideal is prescribed to be non-zero, prime, principal and homogeneous; all of these notions are imported 22 THOMAS ECKL 
+
+from the Mathlib. Thus, the formalization describes the plane algebraic curves in Nagata’s Conjecture as a sort of effective cycle of irreducible curves (but not using Mathlib’s notion of AlgebraicGeometry.AlgebraicCycle ), allowing for coefficients > 1 by repetition, but not providing a method to decide whether two such “cycles” are equal. This is certainly not the way we prefer to think of the curves in Nagata’s Conjecture; instead they should be seen as members of a linear system. But linear systems are not defined in Mathlib. 
+
+• curveOrdinaryMultiplicity in CycleMultiplicity.lean calculates the multiplicity of C : EffectivePlaneCurve in p : PlanePoint , by first picking a homogeneous polynomial curveEquation C with zero locus C,using the Axiom of Choice, then a standard affine chart containing p ,using chart_exists in Configuration.lean , and finally calculating the multiplicitiy by using AffineMultiplicity.ordinaryMultiplicity from the Taylor polynomial around p .This procedure relies on several other methods, including dehomogeniza-tion. Whereas the algorithm of dehomogenize in Configuration.lean is still simple enough to be checked by hand, some facts would further support this assessment, for example a description of the effects of first dehomog-enizing and then homogenizing, and conversely. Trusting the calculation of multiplicities as a whole would come more easily if the independence of affine charts and coordinate systems, and its valuative properties were shown, together with a calculation of the multiplicity of a linear polynomial as 1. But even without these proofs, the algorithm is certainly delivering the desired result. 
+
+• The curveDegree is also extracted from curveEquation . However, it is quite confusing to follow the construction of the curveEquation from an EffectivePlaneCurve : After six steps, it finally relies on the Math-lib fact Ideal.associatesEquivIsPrincipal , which states that principal ideals and ring elements up to scalar multiplication are equivalent. At least, in Factorization.lean there is a converse of this construction,  
+
+> equationIdealCycle
+
+, and the inverseness is proven. But all that in the end tells us that it would save a considerable amount of code to define an  
+
+> EffectivePlaneCurve
+
+simply as a principal homogeneous ideal; the decom-position into its prime components is nowhere needed. 2.2. Comparing Formalized and Natural-Language Proof. In the slop of Open AI’s formalization it is often difficult to connect the code with the natural language proof. But in the end, if we do not let us get distracted too much by series of long-named but minimal variations, with long repetitive lists of parameters satisfying assumptions, and jumps between .lean files, a close alignment between formalisation and manuscript emerges. It only breaks down at two places, for the same reason and with the same effect: Since Open AI does not want to build the code needed for line bundles, linear systems and cohomology on top of Mathlib, P2
+
+> C
+
+cannot be degenerated to the normal cone of smooth curves of genus ≥ 1, but will be degenerated to the normal cone of a union of ≥ 3 lines instead. But that deviation just simplifies calculations on the one hand and makes them less transparent on the other hand, and does not introduce a new idea. NAGATA’S CONJECTURE: OPEN AI’S PROOF AND FORMALIZATION 23 
+
+We now describe the running of the formalization in more details. Note that since the code compiles we do not need to scrutinize the definitions introduced on the way as deeply as in Sec. 2.1. Theorems, lemmas and definitions are referred to by their full name, usually lengthy and non-telling, together with the .lean file in which they appear, to ease searches. If no .lean file is directly mentioned it will be the last one appearing before. Often, we omit a lot of incremental intermediate steps. The first step is a lengthy reformulation of Nagata’s Conjecture to a version using homogeneous polynomials. Once again the introduction of EffectivePlaneCurve 
+
+in the original statement only causes additional complications. The actual proof then starts with nagata_full in Nagata.lean .The first basic case distinction, between a square and a non-square number 
+
+r of points in P2
+
+> C
+
+, is already obscured behind a flurry of theorems given names with overlength, but still not telling: fullNagata_of_genuine_source_construction 
+
+deduces Nagata’s Conjecture from the existence of a non-zero section F in the kernel of JB (see Lem. 1.10) if r is not a square and Ar,d,m = Ur . Since the statement includes a lot of the parameters needed to construct JB , it is difficult to read. CoefficientSpaces.source_fixed_scaled_construction then constructs this section under the assumptions, using theta functions. The proof of fullNagata_of_genuine_source_construction applies  
+
+> fullNagata_of_nonsquare_interior_exclusion
+
+that shows Nagata’s Conjec-ture under the assumption that r not a square always implies Ar,d,m ⫋ Ur if 
+
+d ≤ √rm . Its proof in FullTarget.lean actually contains the case distinction of r square or non-square, but all we need to do here in the non-square case is to reduce Nagata’s Conjecture to Thm. 1.3. The actual work in the non-square case starts in cubic_low_degree in CubicEquations.lean establishing the lower bound 3 m < d and genuine_source_geometric_contradiction , which shows that a section F as above cannot exist. We will discuss their proofs later. In the square case, supportLocus in UniversalReduction.lean provides the exceptional loci A(r) 
+
+> d,m
+
+of Sec. 1.1, whereas 
+
+> square_strict_inequality_outside_supportExceptionalUnion
+
+in SquareReduction.lean proves the degree-multiplicity inequality, by contradic-tion: If the inequality fails for arbitrary multiplicities, 
+
+> universalEqualSupport_of_violation
+
+in UniversalReduction.lean shows as in Sec. 1.1 that there are d, m 
+
+with Ak2,d,m ⫋ Ur and d ≤ km , and this possibility is excluded by  
+
+> square_universalSupport_degree_gt
+
+. Note that the “homogenization” of the multiplicities is also reduced to universalEqualSupport_of_violation in the non-square case, but in great and unnecessary length. The proof of square_universalSupport_degree_gt deviates substantially from the proof of the square case in Sec. 1.3, without introducing a new idea: Instead of degenerating to the normal cone of a smooth curve B ⊆ P2 
+
+> C
+
+of degree k, the union of k lines in P2 
+
+> C
+
+with the maximal number of intersection points is used, constructed by homogeneousLineUnion in LineRestriction.lean . If k = 4, the lines are given in affine coordinates x, y on the chart {Z̸ = 0 } by 
+
+y = 0 , y = −x + 1 , y = −2x + 1 and y = −3x + 9 .24 THOMAS ECKL 
+
+11
+
+Figure 2.1. Union of 4 lines used for degeneration to normal cone in formalization. The advantage of this change is that all calculations can be performed explicitly without recurring to line bundles, linear systems and their cohomology. In particu-lar, the non-torsion argument of Sec. 1.3 to choose k2 sufficiently general points on the k lines is not needed, and it follows directly from the limit process that sections on the union of k lines are restrictions of homogeneous polynomials on P2
+
+> C
+
+, without using the vanishing of a H1-group. The disadvantage is that it is almost impossible to see how and why the arguments work if we do not interpret them as calculations on a degeneration to the normal cone of the union of k lines. In the non-square case, the proof of 3 m < d starting in cubic_low_degree de-viates in the same way as above from the proof in Sec. 1.4, by using a triangle of lines instead of a smooth elliptic curve as the base of the normal cone to which P2
+
+> C
+
+is degenerated. The proof of 
+
+> genuine_source_geometric_contradiction
+
+in BasicNoncancellation.lean leads after two steps to the degeneration to one fat point as in Sec. 1.5, in source_actual_section_bridge_contradiction that uses  
+
+> ActualSection
+
+and actualJetMap of SectionKernels.lean . The degeneration is justified in actual_kernel_of_every_configuration .
+
+> source_coefficient_bridge_contradiction
+
+in BasicNoncancellation.lean states that ker Jτ̸ = 0 is false (and not that ker Jτ = 0), as in Lem. 1.10. After three more steps, 
+
+> eventually_injective_finite_jet_matrix
+
+in JetGerms.lean reduces this claim to J0 injective, for τ sufficiently close to 0, as in Sec. 1.7. The calculation of the kernel of J0 starts in B0_mulVec_injective of  
+
+> ExponentMatrices.lean
+
+, split up into interpolate_integer_finset (= Lem. 1.15) and finite_exponent_interpolation (= Thm. 1.17), both in Rows.lean .The error appearing in the proof of [Ope26a, Lem.5.1] (see Rem. 1.16) is corrected (six steps further down) in interpolate_ordered_rows of Interpolation.lean , by NAGATA’S CONJECTURE: OPEN AI’S PROOF AND FORMALIZATION 25 
+
+defining the univariately interpolating polynomial Pi(Y ) in the same way as in the proof of Lem. 1.15). Note also that the interpolation in interpolate_integer_finset is not neces-sarily on lattice points in Z2 ⊆ C2, but on more general points in C2 whose second coordinates are equal on specifically bounded numbers of points. 
+
+References 
+
+[Aks+26] Vitaly Aksenov et al. “Compression is all you need: Modeling Math-ematics”. arXiv:2603.20396. 2026. arXiv: 2603 . 20396 [cs.AI] . url :
+
+https://arxiv.org/abs/2603.20396 .[Alp26] Levent Alp¨ oge. A Counterexample to the Jacobian Conjecture in Dimen-sion Three . Announcement on X (formerly Twitter). Accessed 2026-11-10. July 2026. url : https : / / x . com / _ _ alpoge _ _ / status / 2079028340955197566 .[BDF26] Maissam Barkeshli, Michael R. Douglas, and Michael H. Freedman. 
+
+Artificial Intelligence and the Structure of Mathematics . 2026. arXiv: 
+
+2604.06107 [cs.AI] . url : https://arxiv.org/abs/2604.06107 .[Bru26] Juliette Bruce. A Tropical Viewpoint on the Nagata–Biran–Szemberg Conjecture . 2026. arXiv: 2610.41931 [math.AG] . url : https://arxiv. org/abs/2610.41931 .[CM98] C. Ciliberto and R. Miranda. “Degenerations of planar linear systems”. In: J. Reine Angew. Math. 501 (1998), pp. 191–220. [DD26] Simon DeDeo and Eamon Duede. A correspondence problem for math-ematical proof . 2026. arXiv: 2603.13680 [math.HO] . url : https:// arxiv.org/abs/2603.13680 .[Dum07] Marcin Dumnicki. “Cutting diagram method for systems of plane curves with base points”. In: Ann. Polon. Math. 90.2 (2007), pp. 131–143. [Eck08] Thomas Eckl. “An asymptotic version of Dumnicki’s algorithm for linear systems in CP 2”. In: Geom. Dedicata 137 (2008), pp. 149–162. [Eva07] Laurent Evain. “Computing limit linear series with infinitesimal meth-ods”. In: Ann. Inst. Fourier (Grenoble) 57.6 (2007), pp. 1947–1974. [FL92] Wolfgang Fischer and Ingo Lieb. Funktionentheorie . Vol. 47. Vieweg Studium: Aufbaukurs Mathematik [Vieweg Studies: Mathematics Course]. 6.Auflage. Friedr. Vieweg & Sohn, Braunschweig, 1992. [Har77] R. Hartshorne. Algebraic Geometry . Graduate Texts in Math. 52. Hei-delberg: Springer, 1977. [Laz04] R. Lazarsfeld. Positivity in Algebraic Geometry I . Erg. Math. 48. New York: Springer, 2004. [Lea] Lean. Lean - Programming Language and Theorem Prover . https:// lean-lang.org/ . Accessed: 2024-06-08. [Mata] Mathlib. A Mathlib Overview . https : / / leanprover - community . github.io/mathlib-overview.html . Accessed: 2024-06-08. [Matb] Mathlib. Mathlib’s Values . https : / / mathlib . org / contribute / values.html . Accessed: 2026-11-14. [Mat26] MathOverflow. MathOverflow . A question-and-answer website for pro-fessional mathematicians. 2026. url : https://mathoverflow.net .[Mum83] David Mumford. Tata lectures on theta. I . Vol. 28. Progress in Mathe-matics. Birkh¨ auser Boston, Inc., Boston, MA, 1983. 26 THOMAS ECKL 
+
+[Nag59] M. Nagata. “On the 14-th problem of Hilbert”. In: Amer.J.Math 81 (1959), pp. 766–772. [Nag65] M. Nagata. Lectures on the fourteenth problem of Hilbert . Tata Institute of Fundamental Research, Bombay, 1965. [Ope26a] OpenAI. Nagata’s Conjecture for Plane Curves . https://github.com/ openai / math / blob / main / preprints / Nagatas - Conjecture - for -Plane-Curves-September-23-2026/main.pdf . OpenAI Math Release preprint, September 23, 2026. Sept. 2026. [Ope26b] OpenAI. Nagata’s Conjecture for Plane Curves . https : / / github . com / openai / math / tree / main / lean / OAI / AlgebraicGeometry / PlaneCurves . OpenAI Math Release preprint, September 23, 2026. Sept. 2026. [Ope26c] OpenAI. Navier–Stokes Regularity: Announcement of a Resolution .OpenAI announcement. Accessed 2026-11-10. Sept. 2026. url : %5Curl% 7Bhttps://openai.com/index/navier-stokes-solution/%7D .[Tao26] Terence Tao. A Digestion of the Jacobian Conjecture Counterexample .Blog post. Accessed 2026-11-10. July 2026. url : https://terrytao. wordpress . com / 2026 / 07 / 21 / a - digestion - of - the - jacobian -conjecture-counterexample/ .[Tev26] Jenia Tevelev. On OpenAI’s proof of the Nagata conjecture . 2026. arXiv: 
+
+2610.30050 [math.AG] . url : https://arxiv.org/abs/2610.30050 .

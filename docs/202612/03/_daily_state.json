@@ -1,0 +1,25 @@
+{
+  "date": "20261203",
+  "date_label": "",
+  "generated_at": "2026-12-03 20:27:38 UTC",
+  "recommend_exists": true,
+  "run_count": 1,
+  "papers": [
+    {
+      "paper_id": "2612.02169v1",
+      "route": "202612/03/2612.02169v1-nagatas-conjecture-proof-and-formalization-by-open-ai",
+      "title": "Nagata's Conjecture: Proof and Formalization by Open AI",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "lme"
+        }
+      ],
+      "score": 7.0,
+      "evidence": "核查大模型生成证明的Lean形式化及其与自然语言陈述的对应",
+      "first_seen_at": "2026-12-03 20:27:38 UTC",
+      "updated_at": "2026-12-03 20:27:38 UTC"
+    }
+  ]
+}
