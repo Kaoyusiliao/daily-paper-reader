@@ -1,0 +1,25 @@
+{
+  "date": "20261205",
+  "date_label": "",
+  "generated_at": "2026-12-05 01:31:45 UTC",
+  "recommend_exists": true,
+  "run_count": 1,
+  "papers": [
+    {
+      "paper_id": "2612.05824v1",
+      "route": "202612/05/2612.05824v1-the-settle-proof-assistant-we-can-formalise-every-lecture",
+      "title": "The Settle proof assistant: we can formalise every lecture",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "lme"
+        }
+      ],
+      "score": 7.0,
+      "evidence": "为数学课堂讲义设计的证明助手，学生所见即内核所验证",
+      "first_seen_at": "2026-12-05 01:31:45 UTC",
+      "updated_at": "2026-12-05 01:31:45 UTC"
+    }
+  ]
+}

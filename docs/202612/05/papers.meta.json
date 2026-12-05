@@ -1,0 +1,24 @@
+{
+  "label": "2026-12-05",
+  "date": "2026-12-05",
+  "generated_at": "2026-12-05T01:31:46",
+  "count": 1,
+  "papers": [
+    {
+      "paper_id": "202612/05/2612.05824v1-the-settle-proof-assistant-we-can-formalise-every-lecture",
+      "section": "quick",
+      "title_en": "The Settle proof assistant: we can formalise every lecture",
+      "authors": "Alexei Vernitski",
+      "date": "2026-12-03",
+      "pdf": "https://arxiv.org/pdf/2612.05824v1",
+      "score": "7.0",
+      "evidence": "为数学课堂讲义设计的证明助手，学生所见即内核所验证",
+      "tldr": "现有交互式证明助手面向专家使用，难以直接支撑课堂讲授。本文提出 Settle：以 Python 为输入、自动生成 LaTeX 讲义的证明助手，输出文本与内核检查同步生成，学生所见即系统所验证。作者以向量空间讲义以及一学期课程中从图与路径定义证明两种版本门格尔定理（约 3200 个检查步骤）的案例展示其可用性与表达力。该工作说明形式化证明可无缝嵌入日常数学教学。",
+      "tags": "query:lme",
+      "abstract_en": "Settle is a new proof assistant designed to be suitable for writing mathematics lectures. Its input uses Python, one of the most popular coding languages. Its output is a usual mathematical text (rendered using LaTeX). The text in the output is generated in parallel with the proof being checked; that is, what the students see is exactly what was checked. Apart from being user-friendly, Settle is also powerful, and this is what we test in this paper. We present case studies including sample lectures on vector spaces and a term's worth of lectures proving both versions of Menger's theorem from the definitions of graphs and paths, in about 3,200 checked steps.",
+      "source": "arxiv",
+      "selection_source": "fresh_fetch"
+    }
+  ],
+  "errors": []
+}

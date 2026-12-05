@@ -1,0 +1,57 @@
+{
+  "mode": "standard",
+  "generated_at": "2026-12-05T01:31:27.393929+00:00",
+  "stats": {
+    "mode": "standard",
+    "tag_count": 1,
+    "deep_divecandidates": 0,
+    "deep_cap": 6,
+    "deep_selected": 0,
+    "quick_candidates": 1,
+    "quick_skim_target": 11,
+    "quick_selected": 1
+  },
+  "deep_dive": [],
+  "quick_skim": [
+    {
+      "id": "2612.05824v1",
+      "source": "arxiv",
+      "title": "The Settle proof assistant: we can formalise every lecture",
+      "abstract": "Settle is a new proof assistant designed to be suitable for writing mathematics lectures. Its input uses Python, one of the most popular coding languages. Its output is a usual mathematical text (rendered using LaTeX). The text in the output is generated in parallel with the proof being checked; that is, what the students see is exactly what was checked. Apart from being user-friendly, Settle is also powerful, and this is what we test in this paper. We present case studies including sample lectures on vector spaces and a term's worth of lectures proving both versions of Menger's theorem from the definitions of graphs and paths, in about 3,200 checked steps.",
+      "authors": [
+        "Alexei Vernitski"
+      ],
+      "primary_category": "math.LO",
+      "categories": [
+        "math.LO"
+      ],
+      "published": "2026-12-03T14:39:35+00:00",
+      "link": "https://arxiv.org/pdf/2612.05824v1",
+      "tags": [
+        "keyword:lme",
+        "query:lme"
+      ],
+      "llm_score": 7.0,
+      "llm_evidence_en": "A proof assistant designed for writing mathematics lectures, students see exactly what is kernel-checked",
+      "llm_evidence_cn": "为数学课堂讲义设计的证明助手，学生所见即内核所验证",
+      "llm_evidence": "为数学课堂讲义设计的证明助手，学生所见即内核所验证",
+      "canonical_evidence": "为数学课堂讲义设计的证明助手，学生所见即内核所验证",
+      "llm_tldr_en": "Settle is a proof assistant built for mathematics lectures: Python input, LaTeX output generated in parallel with checking, so students see exactly what was verified, demonstrated on full lecture case studies.",
+      "llm_tldr_cn": "现有交互式证明助手面向专家使用，难以直接支撑课堂讲授。本文提出 Settle：以 Python 为输入、自动生成 LaTeX 讲义的证明助手，输出文本与内核检查同步生成，学生所见即系统所验证。作者以向量空间讲义以及一学期课程中从图与路径定义证明两种版本门格尔定理（约 3200 个检查步骤）的案例展示其可用性与表达力。该工作说明形式化证明可无缝嵌入日常数学教学。",
+      "llm_tldr": "现有交互式证明助手面向专家使用，难以直接支撑课堂讲授。本文提出 Settle：以 Python 为输入、自动生成 LaTeX 讲义的证明助手，输出文本与内核检查同步生成，学生所见即系统所验证。作者以向量空间讲义以及一学期课程中从图与路径定义证明两种版本门格尔定理（约 3200 个检查步骤）的案例展示其可用性与表达力。该工作说明形式化证明可无缝嵌入日常数学教学。",
+      "llm_title_zh": "Settle 证明助手：我们可以形式化每一堂课",
+      "llm_motivation_cn": "现有证明助手面向专家使用，难以支撑教师日常撰写并讲授形式化数学课程。",
+      "llm_method_cn": "设计以 Python 为输入、自动生成 LaTeX 讲义的证明助手 Settle，使输出文本与内核检查同步生成。",
+      "llm_result_cn": "在向量空间讲义与门格尔定理全课程案例中完成约 3200 个检查步骤，验证其可用性与表达力。",
+      "llm_conclusion_cn": "表明形式化证明可直接服务于课堂讲授，为中学与本科的形式化教学提供实用工具。",
+      "llm_tags": [
+        "query:lme"
+      ],
+      "matched_query_tag": "query:lme",
+      "matched_query_text": "interactive theorem provers such as Coq, Isabelle, and Agda for teaching mathematical proof",
+      "matched_requirement_id": "req-2",
+      "selection_source": "fresh_fetch",
+      "quick_tier": "7"
+    }
+  ]
+}

@@ -1,0 +1,1007 @@
+The Settle proof assistant: we can formalise every
+lecture
+Alexei Vernitski
+University of Essex
+Abstract
+Settle is a new proof assistant designed to be suitable for writing
+mathematics lectures. Its input uses Python, one of the most popular
+coding languages. Its output is a usual mathematical text (rendered
+using LATEX). The text in the output is generated in parallel with the
+proof being checked; that is, what the students see is exactly what was
+checked. Apart from being user-friendly, Settle is also powerful, and
+this is what we test in this paper. We present case studies including
+sample lectures on vector spaces and a term’s worth of lectures proving
+both versions of Menger’s theorem from the definitions of graphs and
+paths, in about 3,200 checked steps.
+Keywords: proof checking, mathematics education, Menger’s theorem,
+formalisation, Python
+1
+Introduction
+“This lecture is formalised, and what is formalised is this lecture.” Settle, a
+proof assistant for mathematics lectures, lets a lecturer make this promise
+to the students. The lecture slides the students see are not a separate text
+written alongside a formal proof: they are generated from the formal proof,
+line by line, so the two correspond one to one. With other tools, a formal
+proof is usually accompanied by a second text written for people, such as a
+paper written before the formalisation or a text produced from the formal
+proof by generative AI, and keeping the two in agreement is left to their
+authors. Section 6 discusses these two workflows and contrasts them with
+Settle’s. Where a proof assistant typesets the formal text itself, as Isabelle
+can, the result is written in the language of the proof assistant rather than
+as an ordinary lecture.
+Mathematicians have refined their notation over centuries, and the de-
+signers of programming languages have spent some seventy years seeking
+languages that people can read and write easily. Settle builds on both: its
+input is Python, a language designed for readability, and its output is a
+mathematical text in the usual notation, written in LATEX.
+1
+arXiv:2612.05824v1  [math.LO]  3 Dec 2026
+
+
+As the author considered what kind of proof assistant might be useful
+in teaching a lecture, the priorities seemed to be readable code producing a
+readable proof of a single result. In other words, Settle has three aims:
+• Clear style. The input is a short Python program in which each
+command states one step, much as it would be written on the board.
+When we read or write this code, it should be “pythonic”, in the sense
+of the Zen of Python [6]: beautiful is better than ugly, explicit is
+better than implicit, simple is better than complex, complex is better
+than complicated, and readability counts. In Settle, rules are ordinary
+functions, statements are ordinary function calls, and there is nothing
+to learn beyond Python and a handful of Settle functions.
+• Clear output. The result is a page in which every step names the
+lines it uses and the reason it follows. It is a usual mathematical text,
+readable at once by any mathematician, with no learning curve at
+all: no proof-assistant syntax, only numbered sentences and formulas.
+Settle writes the text in LATEX, the standard of mathematical writing,
+namely as a LATEX document, ready to compile and include in lecture
+notes; or as Beamer slides, revealing one step at a time; or as a web
+page, typeset by MathJax.
+• Clear focus. The lecturer decides which facts are taken as given, by
+adding them to the PE kit, and which are proved by Settle. This choice
+sets the level and the content of the lecture. One of the case studies
+in this paper, Menger’s theorem from graph theory (Section 5), shows
+the range: with the graph lemmas added to the PE kit as given, the
+core of the proof, a short induction due to Göring [4], takes about 140
+checked steps; with the lemmas proved from the definition of a path,
+the whole development takes about 3,200. Either way, the focus is on
+the content and structure of a lecture or a series of lectures, not on
+building a library for research.
+We present Settle through three case studies of increasing size: solving a
+2 × 2 sudoku (Section 2), two lectures on vector spaces (Section 4), and a
+substantial test, Menger’s theorem in both its vertex and its edge version,
+proved from the definitions of graphs and paths (Section 5). Between the first
+two, Section 3 gives a crash course in Settle’s commands. Section 6 compares
+Settle’s workflow with common ways of producing checked mathematics, and
+Section 7 discusses related work. The code of Settle and of all the proofs is
+available separately (see Code availability).
+2
+Settle in a nutshell: a 2 × 2 sudoku
+In our first case study, the complete Settle input for solving a 2× 2 sudoku is
+under 50 lines of Python, and it already shows every basic idea. The puzzle
+2
+
+
+is to fill a 2 × 2 grid with the digits 1 and 2 so that no digit repeats in a row
+or a column, given that the top-left cell contains 1.
+Mathematical expressions
+Everything Settle reasons about is a mathematical expression (ME): a tree
+with a root r, a list of branches b, and an output o, written in LATEX. Atoms
+are MEs without branches. For the sudoku we need two digits, which also
+serve as row and column numbers, and two kinds of statement: that a cell
+contains a digit, and that it does not. We write xij for the digit in row i,
+column j.
+from settle import *
+one = me(r = ’1’, o = ’$1$’)
+two = me(r = ’2’, o = ’$2$’)
+def cell(i, j, d):
+# the cell in row i, column j contains
+d
+return me(r = ’cell’, b = [i, j, d], o = ’$x_{$’ + i.o + j.o
++ ’$}=$’ + d.o)
+def not_cell(i, j, d):
+# the cell in row i, column j does not
+contain d
+return me(r = ’not_cell’, b = [i, j, d], o = ’$x_{$’ + i.o +
+j.o + ’$}\\neq $’ + d.o)
+Settle compares MEs by their roots and branches only; the output plays
+no part in the comparison.
+Proof elements
+A rule of inference is a proof element (PE): a Python function whose last
+argument t is the statement to be proved and whose other arguments are
+premises. A PE returns a string, the reason, if t follows from the premises,
+and nothing otherwise. PEs are written by pattern matching. mm() creates
+a placeholder, a meta-ME; match(s, pattern) checks that s has the shape
+of pattern and binds the placeholders, so that a later occurrence of a bound
+placeholder must match the same ME. Throughout this paper, a rule means
+a rule of inference, and in Settle every rule is implemented as a PE, or as a
+few PEs generated together. Three PEs encode the sudoku:
+def pe_row(s, t):
+# a digit occurs at most once in a row
+i, j, j2, d = mm(), mm(), mm(), mm()
+if not match(s, cell(i, j, d)): return
+if match(t, not_cell(i, j2, d)) and j2.r != j.r:
+3
+
+
+return ’because ’ + d.o + ’ already occurs in row ’ + i.
+o
+def pe_column(s, t):
+# a digit occurs at most once in a
+column
+i, i2, j, d = mm(), mm(), mm(), mm()
+if not match(s, cell(i, j, d)): return
+if match(t, not_cell(i2, j, d)) and i2.r != i.r:
+return ’because ’ + d.o + ’ already occurs in column ’ +
+j.o
+def pe_only_digit_left(s, t):
+# with two digits: a cell that
+cannot
+i, j, d, d2 = mm(), mm(), mm(), mm()
+# contain one contains
+the other
+if not match(s, not_cell(i, j, d2)): return
+if match(t, cell(i, j, d)) and d.r != d2.r:
+return ’because ’ + d.o + ’ is the only digit left for
+this cell’
+Assuming and proving
+pekit adds a PE to the PE kit, the set of rules that Settle may use, mekit
+adds an assumption, and prove asks Settle to prove a statement. To prove
+a statement, Settle tries each PE in the PE kit with every combination of
+known statements as premises, and records the first that succeeds. With
+explain = True the line shows the reason.
+for pe in [pe_row, pe_column, pe_only_digit_left]:
+pekit(pe)
+mekit(cell(one, one, one))
+prove(not_cell(one, two, one), explain = True)
+prove(cell(one, two, two), explain = True)
+prove(not_cell(two, one, one), explain = True)
+prove(cell(two, one, two), explain = True)
+prove(not_cell(two, two, two), explain = True)
+prove(cell(two, two, one), explain = True)
+html(file = ’sudoku’)
+tex(file = ’sudoku’)
+Settle’s output is shown below. The call html writes it as a web page,
+typeset by MathJax, and the call tex writes the same text as a LATEX
+document.
+1. Assume that x11 = 1.
+4
+
+
+2. From 1 it follows that x12̸ = 1, because 1 already occurs in row 1.
+3. From 2 it follows that x12 = 2, because 2 is the only digit left for this
+cell.
+4. From 1 it follows that x21̸ = 1, because 1 already occurs in column 1.
+5. From 4 it follows that x21 = 2, because 2 is the only digit left for this
+cell.
+6. From 5 it follows that x22̸ = 2, because 2 already occurs in row 2.
+7. From 6 it follows that x22 = 1, because 1 is the only digit left for this
+cell.
+Settled on 30 November 2026.
+Settle found by itself which earlier line each step uses. A step that does
+not follow, such as x22 = 2, is reported as “I cannot prove that x22 = 2”,
+and the page then ends with “It remains unsettled”.
+Three design choices
+The sudoku shows the three choices on which Settle is built.
+1. The lecturer supplies the rules. The three PEs above are all
+that Settle knows about sudokus. Settle has no built-in logic beyond
+applying the rules it is given: axioms, definitions and the theorems
+proved so far all become rules in the same way.
+2. The lecturer writes every step. The input states each of the steps
+in lines 2–7 of the output. Settle searches only within a single step:
+for each stated step, it looks for one rule and earlier lines from which
+the step follows by that rule. It does not search for a proof made of
+several steps. Both the input and the output are therefore sequences
+of statements, each proved in turn, as in a usual mathematical text.
+3. The output is the proof. The output presented above was not
+written separately from the verification process: each line was produced
+when the corresponding step in the input was checked, and the output
+says which lines each step uses and why it follows. Output ends with
+“Settled” only if every step was successfully checked.
+3
+A crash course in Settle
+This section introduces every command that appears in the code of our case
+studies, so that a reader can follow that code in detail. Section 2 introduced
+MEs, PEs, match, pekit, mekit, prove, html and tex; here we complete
+the picture.
+The author had three goals when designing the syntax of Settle’s input:
+readable code, short code and error-free code. Settle’s commands and the
+recommended style strike a delicate balance between these priorities.
+5
+
+
+3.1
+The shape of a lecture file
+A lecture is a Python script. It imports Settle, the kit files it needs and the
+statements of its theorems, writes its text with say, fills the PE kit, proves
+its theorems, and writes its output. For example, here are the beginning and
+the end of the first of the nine lectures on Menger’s theorem described in
+Section 5:
+from settle import *
+from settle_theorems import *
+from pe_kit_logic import *
+from pe_kit_graphs import *
+from theorems_menger import *
+say(’<b>Menger I: separators and disjoint paths</b>’)
+pekit_logic()
+pekit_graph_definitions()
+...
+# the proofs
+html(file = ’lecture_menger_1’)
+tex(file = ’lecture_menger_1’)
+say(text) adds a paragraph of free text, such as a heading, a definition
+or a remark; it may contain mathematics between $ signs. A kit file contains
+the PEs for a subject, and usually offers a function, such as pekit_logic(),
+that adds them all to the PE kit at once.
+3.2
+Statements: the notation table
+In the sudoku, each ME was given its output by hand. In larger developments,
+the form of the output of each operation and relation is declared once, in
+a notation table: a template, a precedence, and, for each branch, the least
+precedence that the branch may have without brackets. operation then
+gives a constructor that computes outputs from the table:
+notation(’sep’, ’{0} separates {2} from {3} in {1}’, 40, [0, 0,
+0, 0])
+notation(’contract’, ’{0}$/${1}’, 70, [71, 71])
+sep, contract = operation(’sep’), operation(’contract’)
+In a template, {0}, {1}, . . .
+stand for the outputs of the branches.
+Thus sep(X, contract(G, e), A, B) has the output $X$ separates $A$
+from $B$ in $G/e$, which appears as “X separates A from B in G/e”.
+Brackets are inserted where the precedences require them: for example,
+union(diff(A, B), C) has the output (A \ B) ∪C. As a result, statements
+that Settle builds itself, for instance by substituting a term for a variable,
+receive correct outputs.
+6
+
+
+3.3
+Rules
+A rule is written as a PE, as in Section 2. Its return value tells Settle’s search
+what to do:
+• a string: the target follows, and the string is the reason;
+• nothing: this choice of premises does not work;
+• an integer i: premise number i, counting from 0, cannot work together
+with the premises before it, so Settle moves on to the next choice of
+that premise;
+• −1: no choice of premises can help, because the target itself does not
+have the form the rule concludes, so Settle stops trying this PE for this
+target.
+The integers only make the search faster; they never change which steps are
+accepted. But they must be correctly chosen: a PE may return i only when
+the failure depends on premises 0 to i alone.
+Three shorthands generate PEs, so that most rules need not be written
+as PEs by hand: rewrite rules, inference rules and definitions. The first two
+are given by patterns built from fresh meta-MEs.
+A rewrite rule states an equation as a pair of patterns, left side and
+right side. pekit_equal(rule, because) adds PEs that apply it in either
+direction, to any subexpression:
+def A2():
+x = mm(); y = mm(); z = mm()
+return vadd(vadd(x, y), z), vadd(x, vadd(y, z))
+pekit_equal(A2, ’because vector addition is associative (A2)’)
+An inference rule states premises and a conclusion. pekit_inference(
+rule, because) adds a PE that proves the conclusion from the premises:
+def subset_member():
+s, t, a = mm(), mm(), mm()
+return [subset(s, t), elem(a, s)], elem(a, t)
+pekit_inference(subset_member, ’by the definition of a subset’)
+A definition states a notion and its meaning. pekit_definition_of(
+notion, arity, meaning, name) adds PEs that unfold the notion into its
+meaning and fold it back:
+def member_of_V(a, p):
+# a is a vertex of the path p
+return elem(a, att(V_, p))
+7
+
+
+def vertex_of(a, p):
+# a = p_i for some i <= l(p)
+[i] = fresh_indices(a, p)
+return exists(i, conj(leq(i, length(p)), equal(a, at(p, i)))
+)
+pekit_definition_of(member_of_V, 2, vertex_of, ’$V(P)$’)
+Here the notion and its meaning are functions of the arguments rather
+than patterns, so that fresh_indices can choose a bound variable i that
+does not occur in a or p. A step that unfolds or folds this definition reads
+“by the definition of V (P)”.
+3.4
+Steps
+mekit(s) assumes s; with known = True the line reads “Recall that”, for
+a fact the audience already accepts, which is then not listed among the
+assumptions.
+prove(t) proves t, with these options:
+• explain = True shows the reason, that is, which PEs were used;
+• recap = True adds a summary of the assumptions the result depends
+on;
+• show = False makes a hidden step, that is, the step is proved, but the
+corresponding write-up is not included in the output, in order to keep
+the output reasonably short. A later step that depends on a hidden
+step cites the lines the hidden step came from and inherits its reason;
+• by = rule instructs Settle to deduce the step only using this rule,
+theorem or PE, as in “by (A2)”, instead of searching through all rules
+(in case the lecturer thinks this is the best way to prove this step);
+• using = [s1, s2, ...] makes exactly these known statements the
+premises.
+chain(start, t1, t2, ...) proves start = t1, then start = t2, and so
+on, and shows the result as one numbered chain with a reason on each line;
+a link may name its rule, as in (t2, A2). The Settle output in Section 4
+presents an example of using chain.
+3.5
+Theorems
+A theorem is stated once, in a theorem file:
+a Python file, such as
+theorems_lecture_1.py, that holds the statements of a lecture’s theorems
+but not their proofs. The lecture that proves a theorem and every later
+lecture that uses it import its statement from this file, so all of them refer to
+the same statement:
+8
+
+
+uniqueness_of_inverses = theorem(
+name = ’Theorem 2’, lecture = ’Lecture 1’,
+title = ’uniqueness of additive inverses’,
+variables = [v, w],
+hypotheses = lambda v, w: [equal(vadd(v, w), zero_vector)],
+conclusion = lambda v, w: equal(w, neg(v)),
+text = ’If $\\mathbf{v}+\\mathbf{w}=\\mathbf{0}$, then $\\
+mathbf{w}=-\\mathbf{v}$.’,
+because = ’additive inverses are unique’)
+A lecture proves it between begin_proof(theorem) and end_proof().
+begin_proof writes the theorem’s name and statement into the output,
+assumes the hypotheses and returns the variables. end_proof proves the
+conclusion if it is not yet proved, checks that it depends on no assumption
+other than the hypotheses, writes a certificate for the theorem into the file
+settled_theorems.json, and adds the theorem to the PE kit. If a later
+lecture needs to refer to the theorem, it calls use(theorem). This checks the
+certificate, writes “From Lecture 1 we use Theorem 2 (uniqueness of additive
+inverses): . . . ” into the output, and adds the theorem to the PE kit, so that
+later steps can be deduced from it. If the certificate is missing, or if the
+statement, Settle’s core or any kit file has changed since the theorem was
+proved, use writes a warning instead, and the output ends with “It remains
+unsettled”.
+3.6
+Logic
+Connectives and quantifiers are MEs: implies, conj, disj, lnot, forall,
+exists, and falsum for a contradiction. The rules of inference for them,
+such as modus ponens, proof by cases and proof by contradiction, are PEs,
+added by pekit_logic(). Two rules work differently, because they end an
+argument that began with a temporary assumption (in logic, this is known
+as discharging the assumption). Settle writes such an argument as a block: a
+part of the proof that opens with suppose or let and closes with therefore,
+like an indented sub-argument in a written proof.
+• suppose(a) . . . therefore(implies(a, b)) proves a ⇒b by suppos-
+ing a and deducing b;
+• let(x) . . .
+therefore(forall(x, p)) proves ∀x p by letting x be
+arbitrary and deducing p.
+therefore checks that the conclusion no longer rests on the assumption a,
+or on any assumption about x. Blocks can be nested, and statements proved
+inside a block are forgotten when it closes. Statements that differ only in
+the names of bound variables are treated as the same. Here is a complete
+proof by induction, from a short lecture on the natural numbers included
+9
+
+
+with Settle. Addition is defined by a + 0 = a and a + S(b) = S(a + b), where
+S is the successor function, and the theorem is that 0 + n = n for every n:
+begin_proof(zero_plus, ’By induction on $n$.’)
+prove(equal(plus(zero, zero), zero), explain = True)
+let(n)
+suppose(equal(plus(zero, n), n))
+prove(equal(plus(zero, succ(n)), succ(plus(zero, n))), explain =
+True)
+prove(equal(plus(zero, succ(n)), succ(n)), explain = True)
+therefore(implies(equal(plus(zero, n), n), equal(plus(zero, succ
+(n)), succ(n))))
+therefore(forall(n, implies(equal(plus(zero, n), n), equal(plus(
+zero, succ(n)), succ(n)))))
+end_proof()
+Settle’s output for this proof is as follows; end_proof proves the conclu-
+sion in line 7 by the principle of induction, which this lecture adds to the
+PE kit.
+Theorem 1. For every natural number n, 0 + n = n.
+Proof. By induction on n.
+1. It is obvious that 0 + 0 = 0, because a + 0 = a (definition of +).
+Let n be arbitrary.
+2. Assume that 0 + n = n.
+3. It is obvious that 0 + S(n) = S(0 + n), because a + S(b) = S(a + b)
+(definition of +).
+4. From 2 and 3 it follows that 0 + S(n) = S(n), because 0 + n can be
+replaced by n.
+5. From 2–4 it follows that 0 + n = n
+⇒
+0 + S(n) = S(n), because
+assuming 0 + n = n we proved 0 + S(n) = S(n).
+6. From 2–5 it follows that ∀n (0 + n = n ⇒0 + S(n) = S(n)), because n
+was arbitrary.
+7. From 1 and 6 it follows that ∀n (0 + n = n), because of the principle of
+induction.
+To summarise, we proved that ∀n (0 + n = n). □
+3.7
+Helpers
+Writing a proof out in full often means typing long MEs that follow me-
+chanically from earlier ones, such as an instance of a universal statement
+or one part of a conjunction. To save this typing, the file settle_steps.py
+provides helpers: short Python functions that construct such an ME from
+the earlier ones and the notation table, and then call prove on it, exactly
+as if the author had typed it. hidden(t) and shown(t) prove t as a hid-
+10
+
+
+den or a shown step. instance(s, t1, ...) constructs an instance of a
+universal statement s, and apply_at(s, t1, ...) proves the conclusion
+of an instance of ∀x (premise ⇒conclusion). split(s) proves all the parts
+of a known conjunction, and assemble(parts) proves their conjunction.
+from_exists(s, x, body, goal) takes x with the property stated by a
+known ∃-statement s, calls body to prove goal, and concludes goal. The
+helpers need not be trusted, because Settle checks every step that a helper
+proposes in the same way as a step typed by hand.
+3.8
+Arithmetic
+Steps of linear arithmetic over the natural numbers are checked by a small pro-
+cedure, pe_arith, used as prove(t, by = pe_arith, using = [s1, s2,
+...]); the line reads “by arithmetic”. The procedure adds the negation
+of t to the premises and shows, by Fourier–Motzkin elimination, that the
+result has no solution in non-negative rationals. A premise ¬(a ≤b) is first
+strengthened to b + 1 ≤a, which is valid for integers, so the procedure is
+sound, though incomplete. The lectures on Menger’s theorem (Section 5)
+wrap it in a short function arith(t, s1, s2, ...).
+3.9
+Output
+html(file) writes the lecture as a web page, typeset by MathJax, and opens
+it; with slide = True it writes a version that reveals one step per click.
+tex(file) writes the same text as a LATEX document, and beamer(file,
+title) as Beamer slides, on which the lines of a slide appear one at a time.
+Each theorem starts a new slide, titled with its name; slide(title) starts
+one anywhere else, and a slide that would overflow is continued on the next.
+4
+Two lectures: first consequences of the vector
+space axioms
+Our second case study is two lectures on the elementary consequences of the
+axioms of a vector space, as they might be taught in a first course on linear
+algebra. They prove 12 theorems in 52 checked steps, written as about 150
+lines of Python.
+Lecture 1 states the eight axioms (A1)–(D2) and a few facts about the
+field of scalars as rewrite rules, and proves eight theorems: the zero vector
+and additive inverses are unique, u + u = u implies u = 0, 0v = 0, λ0 = 0,
+(−1)v = −v, (−λ)v = −(λv), and −(−v) = v. Lecture 2 proves four more
+theorems, among them the cancellation law. Each theorem is stated once in
+a theorem file and proved between begin_proof and end_proof. We show
+the proof of uniqueness of additive inverses because it is typical of these
+lectures: most of their proofs are short sequences of equalities, each justified
+11
+
+
+by an axiom. Here the sequence is written as a single chain, each link naming
+the axiom it uses:
+v, w = begin_proof(uniqueness_of_inverses)
+chain(w,
+(vadd(w, zero_vector), A3),
+(vadd(w, vadd(v, neg(v))), A4),
+(vadd(vadd(w, v), neg(v)), A2),
+(vadd(vadd(v, w), neg(v)), A1),
+vadd(zero_vector, neg(v)),
+(vadd(neg(v), zero_vector), A1),
+(neg(v), A3))
+end_proof()
+Settle’s output for this proof is as follows.
+Theorem 2 (uniqueness of additive inverses). If v + w = 0, then w = −v.
+Proof. 5. Assume that v + w = 0.
+6. w = w + 0, because 0 is the zero vector (A3)
+= w + (v + (−v)), because every vector has an additive inverse (A4)
+= (w + v) + (−v), because vector addition is associative (A2)
+= (v + w) + (−v), because vector addition is commutative (A1)
+= 0 + (−v), from 5, because v + w can be replaced by 0
+= (−v) + 0, because vector addition is commutative (A1)
+= −v, because 0 is the zero vector (A3).
+To summarise, we proved that if v + w = 0 then w = −v. □
+The link from line 5 uses the hypothesis, and Settle cites it.
+To use theorems of Lecture 1, Lecture 2 relies on the mechanism described
+in Section 3. When a proof in Lecture 1 is complete, Settle writes a certificate
+for the theorem and turns the theorem into a rule. Lecture 2 calls use for
+the four theorems of Lecture 1 that it needs, and its steps then cite them
+by name, as in “because (−1)x = −x for every vector x (Theorem 6 of
+Lecture 1)”. If a theorem of Lecture 1 ceased to settle, Lecture 2 would say
+so and end with “It remains unsettled”.
+5
+A sizeable challenge: Menger’s theorem
+In our third case study, we proved both versions of Menger’s theorem in Settle,
+from definitions, in nine lectures totalling 3,229 checked steps. Menger’s
+theorem [5] is the special case of the max-flow min-cut theorem in which
+every capacity is 1. We chose it as a challenge for Settle because its proof
+is one of the most complicated proofs a student is likely to encounter in
+undergraduate mathematics: the statement is short, but the proof is an
+induction on the number of edges in which the induction hypothesis is applied
+12
+
+
+to two different smaller graphs, G/e and G −e; it quantifies over sets of
+vertices and over sets of paths, which makes it second-order reasoning about
+the graph; and it builds new paths by cutting existing ones at a separator
+and joining the pieces. The edge version of Menger’s theorem adds a passage
+to the line graph.
+We also chose a theorem from graph theory deliberately. Graph-theoretic
+proofs rely on spatial intuition: steps such as “follow the path until it first
+meets X”, “join the two paths at x” or “contract the edge e” are evident in
+a picture, and textbooks rightly treat them as such. Making them explicit is
+a good test for a proof checker. In our development, the core of the proof, a
+short induction due to Göring [4] that we describe below, takes 143 of the
+3,229 checked steps; the remaining 96% make precise the facts about paths
+that a picture conveys at a glance.
+5.1
+Statements
+We follow the notation of Diestel [1]. Let G be a finite graph, and let A and
+B be sets of vertices of G. An A–B path is a path that starts in A, ends in
+B, and has no other vertex in A or in B; a single vertex in A ∩B counts as
+an A–B path of length 0. There are two kinds of separation and two kinds
+of disjointness.
+• A set X of vertices separates A from B if every A–B path has a vertex
+in X. A set P of A–B paths is disjoint if no two distinct paths in P
+have a vertex in common.
+• A set F of edges edge-separates A from B if every A–B path has an
+edge in F. A set P of A–B paths is edge-disjoint if no two distinct
+paths in P have an edge in common.
+Each version of Menger’s theorem has an easy direction and a hard
+direction. The easy direction says that there cannot be more disjoint paths
+than vertices in a separator:
+Easy direction, vertex version (Theorem 1 of Menger I). If
+P is a set of disjoint A–B paths in G and X separates A from B
+in G, then |P| ≤|X|.
+Easy direction, edge version (Theorem 2 of Menger I). If P
+is a set of edge-disjoint A–B paths in G and F edge-separates A
+from B in G, then |P| ≤|F|.
+The reason is the same in both versions: every path in P meets the
+separator, and, as the paths are disjoint, different paths meet it in different
+vertices (or edges); so choosing, for each path, one vertex (or edge) of the
+separator that it meets gives an injective map from P into the separator.
+The hard direction says that this bound is attained:
+13
+
+
+Menger’s theorem, vertex version (Theorem 4 of Menger IX).
+For every finite graph G and all sets A, B of its vertices, there
+are a set X separating A from B and a set P of disjoint A–B
+paths with |P| = |X|.
+Menger’s theorem, edge version (Theorem 5 of Menger IX).
+For every finite graph G and all disjoint sets A, B of its vertices,
+there are a set F of edges edge-separating A from B and a set P
+of edge-disjoint A–B paths with |P| = |F|.
+Together with the easy direction, the vertex version says that the largest
+number of disjoint A–B paths equals the smallest number of vertices sep-
+arating A from B; and the edge version says that the largest number of
+edge-disjoint A–B paths equals the smallest number of edges separating A
+from B. The edge version needs A and B to be disjoint: a vertex in A ∩B
+is an A–B path with no edges, and no set of edges can separate it. These
+are the set-to-set forms of Menger’s theorem, as in Diestel [1]; some readers
+might be more familiar with the forms for two vertices s and t, which follow
+from these in a standard way.
+5.2
+Definitions and proof strategy
+A path is a sequence of vertices P0, . . . , Pℓ, and the definition of an A–B path
+in G is the conjunction of seven conditions: its vertices lie in G, consecutive
+vertices are adjacent, no vertex repeats, P0 ∈A, Pℓ∈B, and the path meets
+A only at its start and B only at its end. A walk is defined in the same way
+without the last three conditions, and may stay put at a vertex.
+The hard direction of the vertex version follows Göring’s short proof [4],
+as presented by Diestel [1]: induction on the number of edges, in which the
+induction hypothesis is applied to two graphs obtained from G by means
+of an edge e: the graph G/e, in which e is contracted to a single vertex ve,
+and the graph G −e, in which e is deleted. The edge version is the vertex
+version applied to the line graph L(G). A central role is played by one lemma,
+proved by taking a shortest walk with the required properties and showing
+that any defect would yield a shorter one:
+Lemma W4. Every C–D walk W in H contains a C–D path in
+H, all of whose vertices lie in any set S containing those of W.
+It is used to separate (Lemmas F and G, on separators of G/e), to join
+(Lemma K, which joins A–X and X–B paths at a separator X), to lift
+(Lemma E, which lifts disjoint paths from G/e to G) and to pass to and
+from the line graph (Lemmas M and N).
+14
+
+
+Table 1: The nine Menger lectures, in the order in which Settle verifies them,
+with the number of numbered lines in the output, of checked steps (shown
+and hidden), and of lines of Python.
+Lecture
+What it proves
+Numbered
+Checked
+Python
+lines
+steps
+lines
+Menger I
+Definitions; the easy direction of
+both versions
+47
+57
+108
+Menger II
+Counting lemmas; a smallest
+separator; the base case
+130
+244
+362
+Menger III
+Initial and final segments of
+paths
+125
+352
+498
+Menger IV
+Every walk contains a path
+(W1–W4)
+142
+355
+399
+Menger V
+Separators of G/e
+75
+182
+223
+Menger VI
+Joining paths at a separator
+267
+922
+645
+Menger VII
+Lifting paths from G/e to G
+136
+484
+426
+Menger VIII
+Paths and line graphs
+158
+490
+514
+Menger IX
+The induction, and both versions
+of the theorem
+111
+143
+250
+Total
+1,191
+3,229
+3,425
+5.3
+The nine lectures and their output
+Settle verifies the lectures in the order of Table 1, each relying on the
+certificates of earlier ones; together with the rest of our course material,
+everything is verified in 18 seconds. Here is a typical excerpt of Settle’s
+output: lines 46–48 of Menger IX, from the induction step of Göring’s
+argument.
+46. From 16 and 40 it follows that ∀Z (Z separates A from (Y \ {ve}) ∪e
+in G −e ⇒Z separates A from B in G), because an A–B path in G begins
+with an A–X path in G −e (Lemma I of Menger lemmas).
+47. Assume that Z separates A from (Y \ {ve}) ∪e in G −e.
+48. From 17 and 46 and 47 it follows that k ≤|Z|, by modus ponens.
+Exported to LATEX, the nine Menger lectures fill 106 pages, more than
+1,191 numbered lines might suggest. The output contains the following.
+• Long numbered lines. As the excerpt shows, a numbered line states
+its formula in full, names the lines it uses and gives its reasons. A
+numbered line averages about 110 characters; 137 lines exceed 200
+characters, and many take several printed lines.
+• Three kinds of numbered line. Of the 1,191 numbered lines, 365 are
+assumptions, which open a proof or a block (“Assume that . . . ”); 490
+15
+
+
+are conclusions of closed blocks, each restating in full the implication
+or the universal statement it proves; and 336 are the other steps.
+• Unnumbered text. Besides the numbered lines, the output contains
+204 lines “Let x be arbitrary” and 240 paragraphs of text: the introduc-
+tion to each lecture, definitions, the statements of theorems, “Proof”,
+summaries and remarks.
+Behind these pages, Settle also checks 2,403 hidden steps, which are not
+printed. In all, Settle checks 3,229 steps: the 826 numbered lines that are not
+assumptions, and the 2,403 hidden steps. Had every step been shown, the
+output would have been about twice as long: with all hidden steps shown,
+the nine lectures fill 205 pages, with 3,579 numbered lines.
+5.4
+Who checks what: the lecturer and Settle
+Checking a Settle proof is shared between two parties. The lecturer, or any
+reader who wants to rely on the result, checks that what Settle takes as given
+is right, by reading a small amount of code. Settle checks that every step
+follows from it. For the Menger case study, we list both parts in detail.
+What the lecturer checks.
+Five things are taken as given. Settle does
+not check them, so people must read them and check them.
+1. Settle’s core, by which we mean the Settle program itself: the files
+settle_essentials.py (MEs, meta-MEs, pattern matching and the
+notation table), settle.py (the PE kit, the known statements, prove,
+chain and the output) and settle_theorems.py (theorems, certifi-
+cates and the blocks suppose and let), about 1,000 lines of Python in
+all. They carry out the search for premises, keep the record of which
+assumptions each line depends on, make the checks when a block or
+a proof is closed, and write the certificates. The core is the same for
+every lecture, so it needs to be checked only once, not lecture by lecture.
+A fourth file, settle_steps.py, contains helpers used to suggest steps
+to Settle, and Settle checks each such step in the same way as a step
+typed by hand (Section 3); in this sense, the correctness of this file is
+less important.
+2. The rules of logic, in pe_kit_logic.py and pe_kit_equalities.py:
+the usual rules for the connectives, the quantifiers and equality, such as
+modus ponens and instantiating a universal statement. The arithmetic
+procedure of Section 3, in pe_kit_arith.py, about 110 lines of Python,
+belongs here too. Like Settle’s core, these files are the same for every
+lecture, so they need to be checked only once.
+16
+
+
+3. Axioms, stated in kit files as premise and conclusion patterns. The
+lecturer checks that each is true:
+• facts about the natural numbers: properties of the order, n +
+1̸ = 0, the existence of least and greatest indices with a given
+property, that every number is even or odd, and the princi-
+ple of induction (in pe_kit_naturals.py, pe_kit_graphs.py,
+pe_kit_paths.py, pe_kit_walks.py and pe_kit_lift.py);
+• facts about finite sets: choice for a finite family, bounds on the
+sizes of unions and images, the existence of subsets of every smaller
+size, and that an injection between sets of the same size is onto (in
+pe_kit_graphs.py, pe_kit_paths.py and pe_kit_joins.py);
+• the properties that describe the graphs G−e, G/e and L(G), such
+as “every edge of G/e is the image under πe of an edge of G” (in
+pe_kit_paths.py, pe_kit_contraction.py, pe_kit_lift.py
+and pe_kit_line.py). These describe the constructions; they do
+not build them from sets.
+Each axiom is checked once, however many of the nine lectures use
+it. The facts about natural numbers and finite sets are not specific to
+graph theory, so they can also be reused in lectures on other subjects.
+4. Definitions:
+of a separator and of a family of disjoint paths
+(pe_kit_graphs.py), of a path and its vertex set (pe_kit_paths.py),
+of a walk (pe_kit_walks.py) and of the edge set of a path
+(pe_kit_line.py); and of the sequences built in proofs, such as initial
+segments and concatenations (pe_kit_paths.py, pe_kit_walks.py,
+pe_kit_joins.py, pe_kit_lift.py and pe_kit_line.py). A defini-
+tion cannot be false, but it can say something other than what was
+meant; the lecturer checks that each means what the textbook means.
+As with the axioms, each definition is checked once for all nine lectures.
+5. The outputs of MEs. Settle compares statements by their structure
+but prints their outputs, so the output of each statement must say
+what its structure means. Thus, the lecturer should check that the
+wording of the output of MEs corresponds correctly to their intended
+meaning as encoded in Settle.
+Apart from the core, all this is in kit files, about 1,100 lines of Python in all.
+About 320 of these lines hold the rules of logic, equality and arithmetic; the
+other 780, in the kit files of the Menger case study, state 73 axioms, such as
+facts about the order of the natural numbers, choice for a finite family, and
+the properties of the map πe from G to G/e. They also define 28 concepts,
+such as a separator, a path, its vertex set V (P), a union and the graph
+G −e, together with the notation for them. Reading and checking them all
+is perfectly feasible for the lecturer.
+17
+
+
+What Settle checks.
+Everything else is checked by Settle and needs no
+checking by people.
+• Every step of every proof follows from earlier steps by one of the rules
+above. There are 3,229 such steps in the Menger case study.
+• Every theorem depends on its hypotheses and on nothing else: when a
+proof is closed, Settle checks that no other assumption was used. The
+development proves 37 theorems and lemmas, from the first facts about
+paths to both versions of Menger’s theorem.
+• A lecture uses a theorem from an earlier lecture only if that theorem is
+certified, and only if neither its statement, nor Settle’s core, nor any
+kit file has changed since it was proved.
+6
+Workflows: one artefact instead of two
+In Settle, the readable text and the checked proof are one artefact: the text
+is generated when checking is performed, step by step. The output text
+cannot drift from what was checked, and no translation step can introduce
+errors. The following sample workflows show why this matters.
+Paper first, formalisation later.
+A mathematician writes a paper and
+then formalises its proofs in a proof assistant. The formalisation is hard work,
+and the paper itself is not checked: it was written before the formalisation,
+and errors in its text can survive, because the formal proof is a separate
+artefact. With Settle this cannot happen, because the text is itself the output
+of the check: every step in it has been checked. Formalising with Settle still
+takes effort, as our case studies demonstrate; but the author chooses which
+facts are taken as given, and so has control over how much effort a particular
+text needs.
+Formal proof first, text by generative AI.
+An AI system writes a
+formal proof, a proof assistant verifies it, and generative AI then turns it
+into readable text. That last step is not checked, and it can corrupt the
+proof. In Settle the text is produced by deterministic code, and each reason
+is a sentence written by the author of a rule, attached to exactly the steps
+that rule justified. AI can still write the input, as we propose below, and the
+readable text then needs no separate translation.
+A lecturer checks lectures privately.
+A lecturer may check a lecture
+in a proof assistant, but the students see only the lecture, not the check.
+With Settle the checked artefact is what students receive: the web page, the
+LATEX notes, or Beamer slides. Students can also verify a lecture with Settle
+themselves, change a step, and see Settle answer “I cannot prove that . . . ”.
+18
+
+
+AI writes, people check the rules, Settle checks the proofs.
+We
+conjecture that it is good practice to rely on AI when writing large amounts
+of Settle input code. The division of labour suits the strengths of each party.
+The PEs are few and short, so people can read and check them by hand; the
+proofs are long, but Settle checks every step. An error that an AI makes in a
+proof cannot pass unnoticed: the step fails, and Settle says “I cannot prove
+that . . . ”. Only an error in a PE, or in Settle’s own code, could pass, and
+these are exactly the parts that people check. The Menger development was
+produced this way: an AI assistant wrote most of its Settle input code under
+the author’s direction, Settle checked every step, and the rules on which it
+rests, listed in Section 5, were inspected by the author. The work proceeded
+top down. We first proved the hard direction from fourteen lemmas, stated
+as Settle theorems but not yet proved; Settle marked the lecture as unsettled
+and listed the open lemmas. Each lemma was then proved in another lecture,
+and the list shrank until the lectures settled.
+7
+Related work
+Settle owes much to the general-purpose proof assistants, whose achievements
+have changed what mathematicians can expect of a computer. Coq was used
+to check the four colour theorem [11] and the Feit–Thompson odd order
+theorem [12]; HOL Light and Isabelle carried the formal proof of the Kepler
+conjecture [13]; and Lean, with its library mathlib [8], verified the main
+theorem of liquid vector spaces of Clausen and Scholze, completing the Liquid
+Tensor Experiment in 2022 [14]. These projects showed that mathematics
+of any depth can be checked by a computer, and some of them, such as the
+Liquid Tensor Experiment, paired a formal proof with a text written for
+people. Their example inspired Settle. Settle does not compete with these
+systems; it brings their central idea, that every step must follow by a stated
+rule, to the scale of a single lecture or a lecture course, where the text that
+people read is itself the output of the check.
+Menger’s theorem has been formalised before in general-purpose proof
+assistants. Dittmann formalised it for directed and undirected graphs in
+Isabelle/HOL, in the Archive of Formal Proofs [2]. Doczkal gave a formal
+proof in Coq following Göring’s short proof [3], as we do, and derived Hall’s
+and Kőnig’s theorems from it. In Lean, Beffara proved it in Lean 3 [7]. As of
+early 2026 it was not part of mathlib, Lean’s main library [8, 10]; in October
+2026 its vertex and edge forms were formalised in TauCeti, a Lean library
+built on mathlib whose code is written and reviewed largely by AI agents,
+following roadmaps written by people [9].
+These systems rest on a small logical kernel and large libraries, and they
+offer powerful automation; a proof in them is trusted because every step
+reduces to the kernel, and formalisations in them are usually written for a
+19
+
+
+library, as general, reusable statements. Settle makes the opposite trade. Its
+rules are written by the user in Python and are trusted as written; in return,
+a lecturer can introduce a new notion and its rules in a few lines of Python,
+and the output is a readable proof with a reason for every step. A Settle
+proof is written to be read, as a lecture. Settle is a tool for presenting proofs,
+with the guarantee that every step follows from explicitly stated rules, and
+with the rules themselves open to inspection.
+The idea that a formal proof should read like an informal one goes back
+at least to the Mizar system, whose proof language is designed to resemble
+mathematical prose. Settle pursues readability differently: the input is a
+program, and the readable text is its output. A related difference concerns
+what a proof consists of. In the tactic style common in Lean and Coq, a
+proof is a sequence of tactics, that is, of rules applied; the statements they
+produce appear in the interactive display of goals, but not in the proof itself
+unless the author states them explicitly. A Settle proof is the other way
+round: both its input and its output are sequences of statements, and Settle
+finds the rules. We find this closer to usual mathematical text, and easier to
+read. Declarative proof languages, such as Mizar and Isabelle’s Isar, share
+this view and are closest to Settle in this respect.
+Proof assistants are increasingly used in teaching university mathematics,
+mostly in courses that introduce students to proof. Waterproof, an edu-
+cational environment built on Coq, has been used in the first-year course
+Analysis 1 at Eindhoven University of Technology since 2019 [15]. Verbose
+Lean lets students write Lean proofs in a controlled natural language, so
+that what they learn carries over to proofs on paper [16]. Macbeth’s The
+Mechanics of Proof pairs an introduction-to-proof course with Lean [17],
+and Lurch is a word processor that checks the steps of students’ proofs [18].
+Studies of such courses have examined how students write proofs with a
+proof assistant and how they perceive it [19, 20]. In all these tools, students
+write the formal proofs, and the aim is to teach them how to write proofs.
+Whereas Settle can be used in this way, to teach writing formal proofs, the
+main use of Settle we envisage is different: the lecturer writes a checked
+lecture, and the students read it. Settle is new and has not yet been used
+in teaching; we report it now so that others can try it, and we leave the
+evaluation of its use in the classroom to future work.
+Code availability
+The
+code
+of
+Settle,
+the
+kit
+files,
+and
+all
+lectures
+discussed
+here,
+including
+the
+nine
+Menger
+lectures,
+are
+available
+at
+https://github.com/windswept-coder/settle and archived at Zen-
+odo, doi:10.5281/zenodo.24785762. The lectures require Python 3.8 or later
+and no other software; the file README states the order in which to verify
+20
+
+
+them with Settle.
+Declaration on the use of AI
+In line with the practice proposed in Section 6, much of the Settle input
+code for the case studies, and part of Settle itself, was written by Claude, an
+AI assistant developed by Anthropic (model Claude Opus 5.5), under the
+direction of the author, who designed Settle and its first version. Every step
+of every proof was checked by Settle. The author has inspected Settle’s core
+and the kit files, on which the proofs rest. The manuscript was drafted with
+the same assistant and revised by the author, who takes responsibility for its
+content.
+References
+[1] R. Diestel. Graph Theory. Graduate Texts in Mathematics 173, Springer,
+5th edition, 2017.
+[2] C. Dittmann. Menger’s Theorem. Archive of Formal Proofs, February
+2017. https://isa-afp.org/entries/Menger.html
+[3] C. Doczkal. Short proof of Menger’s Theorem in Coq (Proof Pearl).
+HAL preprint hal-02086931, 2019. https://core.ac.uk/download/
+195815861.pdf
+[4] F. Göring. Short proof of Menger’s theorem. Discrete Mathematics 219
+(2000), 295–296. doi:10.1016/S0012-365X(00)00088-1.
+[5] K. Menger. Zur allgemeinen Kurventheorie. Fundamenta Mathematicae
+10 (1927), 96–115.
+[6] T. Peters. PEP 20 – The Zen of Python. Python Enhancement Proposals,
+2004. https://peps.python.org/pep-0020/
+[7] V. Beffara. Graph theory in Lean 3. https://github.com/vbeffara/
+lean/tree/main/src/graph_theory
+[8] The mathlib Community. The Lean mathematical library. In Proceed-
+ings of the 9th ACM SIGPLAN International Conference on Certified
+Programs and Proofs (CPP 2020). arXiv:1910.09336.
+[9] TauCeti Project. Menger’s theorem for vertex-disjoint paths in simple
+graphs, pull request 22086, merged October 2026; Menger’s theorem
+for edge-disjoint paths in multigraphs, pull request 22814. https://
+github.com/TauCetiProject/TauCeti/pull/22086
+21
+
+
+[10] Lean
+Zulip
+chat
+archive,
+topic
+“Menger’s
+theorem”,
+January
+2026. https://leanprover-community.github.io/archive/stream/
+113489-new-members/topic/Menger’s.20theorem.html
+[11] G. Gonthier. Formal proof—the four-color theorem. Notices of the
+American Mathematical Society 55 (2008), 1382–1393.
+[12] G. Gonthier et al. A machine-checked proof of the odd order theorem.
+In Interactive Theorem Proving (ITP 2013), Lecture Notes in Computer
+Science 7998, Springer, 2013, 163–179.
+[13] T. Hales et al. A formal proof of the Kepler conjecture. Forum of
+Mathematics, Pi 5 (2017), e2.
+[14] The Lean Community. Completion of the Liquid Tensor Experiment.
+July 2022. https://leanprover-community.github.io/blog/posts/
+lte-final
+[15] J. Wemmenhove, T. Beurkens, S. McCarren, J. Moraal, D. Tuin and
+J. Portegies. Waterproof: educational software for learning how to write
+mathematical proofs. arXiv:2211.13513, 2022.
+[16] P. Massot. Teaching mathematics using Lean and controlled natural lan-
+guage. In 15th International Conference on Interactive Theorem Proving
+(ITP 2024), LIPIcs 309, 27:1–27:19. doi:10.4230/LIPIcs.ITP.2024.27.
+[17] H. Macbeth. The Mechanics of Proof. Online textbook for Math 2001,
+Fordham University. https://hrmacbeth.github.io/math2001
+[18] N. Carter and K. G. Monks. From formal to expository: using the proof-
+checking word processor Lurch to teach proof writing. In Beyond Lecture:
+Resources and Pedagogical Techniques for Enhancing the Teaching of
+Proof-Writing Across the Curriculum, Mathematical Association of
+America, 2015.
+[19] A. Thoma and P. Iannone. Learning about proof with the theorem
+prover LEAN: the abundant numbers task. International Journal of
+Research in Undergraduate Mathematics Education 8 (2022), 64–93.
+[20] P. Iannone and A. Thoma. Interactive theorem provers for university
+mathematics: an exploratory study of students’ perceptions. Interna-
+tional Journal of Mathematical Education in Science and Technology,
+2023.
+22

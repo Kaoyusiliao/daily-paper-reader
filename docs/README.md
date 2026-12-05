@@ -48,7 +48,7 @@
 <section class="dpr-home-dashboard-card dpr-home-report-card">
   <div class="dpr-home-dashboard-header">
     <div>
-      <span class="dpr-home-dashboard-kicker">2026-12-03</span>
+      <span class="dpr-home-dashboard-kicker">2026-12-05</span>
       <h3 class="dpr-home-dashboard-title">今日汇总</h3>
     </div>
     <strong class="dpr-home-dashboard-count">共 1 篇</strong>
@@ -58,7 +58,7 @@
     <div class="dpr-home-dashboard-stat"><dt>精读</dt><dd>0</dd></div>
     <div class="dpr-home-dashboard-stat"><dt>速读</dt><dd>1</dd></div>
   </dl>
-  <p class="dpr-home-dashboard-body">最近更新：2026-12-03 20:27:38 UTC<br>状态：成功</p>
+  <p class="dpr-home-dashboard-body">最近更新：2026-12-05 01:31:45 UTC<br>状态：成功</p>
 </section>
 <section class="dpr-home-dashboard-card dpr-home-brief-card">
   <div class="dpr-home-dashboard-header">
@@ -69,7 +69,9 @@
     <strong class="dpr-home-dashboard-count">AI</strong>
   </div>
   <div class="dpr-home-dashboard-body">
-<p>今日速读 1 篇，聚焦 OpenAI 对 Nagata 猜想的证明与形式化工作（7.0/10）。最值得关注的是 AI 参与数学猜想证明并推进形式化验证这一方向。普通读者可先了解 Nagata 猜想的基本背景，再跟进该工作的形式化细节与后续验证。</p>
+<p>今日仅速读 1 篇：聚焦 Settle 证明助手能否把每场讲座都形式化，并给出 7.0/10 的评分。</p>
+<p>最值得看的是它关于“讲座级形式化”的可行性主张，以及证明助手在教学场景中的落地思路。</p>
+<p>普通读者可先读该文的案例部分，判断它与自己熟悉的教学或验证工作是否相关，再决定是否深入。</p>
   </div>
 </section>
 <section class="dpr-home-dashboard-card dpr-home-deep-card">
@@ -94,7 +96,7 @@
     <strong class="dpr-home-dashboard-count">1 篇</strong>
   </div>
   <div class="dpr-home-dashboard-body">
-<ul class="dpr-home-dashboard-paper-list"><li><span class="dpr-home-dashboard-paper-title" title="Nagata&#x27;s Conjecture: Proof and Formalization by Open AI">Nagata&#x27;s Conjecture: Proof and Formalization by Open AI</span></li></ul>
+<ul class="dpr-home-dashboard-paper-list"><li><span class="dpr-home-dashboard-paper-title" title="The Settle proof assistant: we can formalise every lecture">The Settle proof assistant: we can formalise every lecture</span></li></ul>
   </div>
   <div class="dpr-home-dashboard-tags"><span class="dpr-home-dashboard-tag">lme <strong>1</strong></span></div>
 </section>
