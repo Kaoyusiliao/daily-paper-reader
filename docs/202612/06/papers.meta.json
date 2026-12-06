@@ -1,0 +1,24 @@
+{
+  "label": "2026-12-06",
+  "date": "2026-12-06",
+  "generated_at": "2026-12-06T00:35:56",
+  "count": 1,
+  "papers": [
+    {
+      "paper_id": "202612/06/2612.05542v1-mathematical-ai-feedback-map-making-expert-diagnostic-reasoning-visible-in-engineering-mathematics-assessment",
+      "section": "quick",
+      "title_en": "Mathematical AI-Feedback Map: Making Expert Diagnostic Reasoning Visible in Engineering Mathematics Assessment",
+      "authors": "Lili Chen, Winn Wing-Yiu Chow, Andrew Chester, Sachitha Bandara, Stella Peng",
+      "date": "2026-12-03",
+      "pdf": "https://arxiv.org/pdf/2612.05542v1",
+      "score": "6.0",
+      "evidence": "面向数学评估的人机协同 AI 反馈图与错误定位",
+      "tldr": "工程数学评估中的传统文字反馈难以帮助学生定位逻辑错误。作者提出数学 AI 反馈图，由教师预先定义逻辑分歧点，再通过人在回路 AI 流程为每位学生生成可视化逻辑轨迹。研究考察这种反馈能否提升错误定位、降低外在认知负荷并增强反馈清晰度与可行动性。该工作体现智能数学课堂中的人机协同与学习分析思路，但未涉及形式证明或 Lean 教学。",
+      "tags": "query:lme",
+      "abstract_en": "This study introduces Mathematical AI-Feedback Maps, instructor-architected diagnostic flowcharts in which the points of logical divergence are predefined by the instructor and rendered for individual students through a human-in-the-loop (HITL) AI pipeline. We investigate whether supplementing traditional text feedback with these visual logic traces improves students' error localisation and reduces extraneous cognitive load, yields incremental gains in perceived clarity and actionability, and shifts students' causal attribution towards internal, controllable logical failure.",
+      "source": "arxiv",
+      "selection_source": "fresh_fetch"
+    }
+  ],
+  "errors": []
+}

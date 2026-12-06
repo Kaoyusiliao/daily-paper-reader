@@ -1,6 +1,9 @@
 * <a class="dpr-sidebar-root-link" href="#/">首页</a>
 * <a class="dpr-sidebar-root-link dpr-sidebar-noactive-link" href="javascript:void(0)" data-dpr-hash="#/tutorial/README">使用教程</a>
 * Daily Papers
+  * 2026-12-06 <!--dpr-date:20261206-->
+    * 速读区
+      * <a class="dpr-sidebar-item-link dpr-sidebar-item-structured" href="#/202612/06/2612.05542v1-mathematical-ai-feedback-map-making-expert-diagnostic-reasoning-visible-in-engineering-mathematics-assessment" data-sidebar-item="{&quot;title&quot;: &quot;Mathematical AI-Feedback Map: Making Expert Diagnostic Reasoning Visible in Engineering Mathematics Assessment&quot;, &quot;link&quot;: &quot;https://arxiv.org/abs/2612.05542v1-mathematical-ai-feedback-map-making-expert-diagnostic-reasoning-visible-in-engineering-mathematics-assessment&quot;, &quot;score&quot;: &quot;6.0&quot;, &quot;tags&quot;: [{&quot;kind&quot;: &quot;query&quot;, &quot;label&quot;: &quot;lme&quot;}], &quot;evidence&quot;: &quot;面向数学评估的人机协同 AI 反馈图与错误定位&quot;}">Mathematical AI-Feedback Map: Making Expert Diagnostic Reasoning Visible in Engineering Mathematics Assessment</a>
   * 2026-12-05 <!--dpr-date:20261205-->
     * 速读区
       * <a class="dpr-sidebar-item-link dpr-sidebar-item-structured" href="#/202612/05/2612.05824v1-the-settle-proof-assistant-we-can-formalise-every-lecture" data-sidebar-item="{&quot;title&quot;: &quot;The Settle proof assistant: we can formalise every lecture&quot;, &quot;link&quot;: &quot;https://arxiv.org/abs/2612.05824v1-the-settle-proof-assistant-we-can-formalise-every-lecture&quot;, &quot;score&quot;: &quot;7.0&quot;, &quot;tags&quot;: [{&quot;kind&quot;: &quot;query&quot;, &quot;label&quot;: &quot;lme&quot;}], &quot;evidence&quot;: &quot;为数学课堂讲义设计的证明助手，学生所见即内核所验证&quot;}">The Settle proof assistant: we can formalise every lecture</a>

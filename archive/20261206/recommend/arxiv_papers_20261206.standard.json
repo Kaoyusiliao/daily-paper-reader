@@ -1,0 +1,62 @@
+{
+  "mode": "standard",
+  "generated_at": "2026-12-06T00:35:46.941501+00:00",
+  "stats": {
+    "mode": "standard",
+    "tag_count": 1,
+    "deep_divecandidates": 0,
+    "deep_cap": 6,
+    "deep_selected": 0,
+    "quick_candidates": 1,
+    "quick_skim_target": 11,
+    "quick_selected": 1
+  },
+  "deep_dive": [],
+  "quick_skim": [
+    {
+      "id": "2612.05542v1",
+      "source": "arxiv",
+      "title": "Mathematical AI-Feedback Map: Making Expert Diagnostic Reasoning Visible in Engineering Mathematics Assessment",
+      "abstract": "This study introduces Mathematical AI-Feedback Maps, instructor-architected diagnostic flowcharts in which the points of logical divergence are predefined by the instructor and rendered for individual students through a human-in-the-loop (HITL) AI pipeline. We investigate whether supplementing traditional text feedback with these visual logic traces improves students' error localisation and reduces extraneous cognitive load, yields incremental gains in perceived clarity and actionability, and shifts students' causal attribution towards internal, controllable logical failure.",
+      "authors": [
+        "Lili Chen",
+        "Winn Wing-Yiu Chow",
+        "Andrew Chester",
+        "Sachitha Bandara",
+        "Stella Peng"
+      ],
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "eess.SY"
+      ],
+      "published": "2026-12-03T11:56:15+00:00",
+      "link": "https://arxiv.org/pdf/2612.05542v1",
+      "tags": [
+        "keyword:lme",
+        "query:lme"
+      ],
+      "llm_score": 6.0,
+      "llm_evidence_en": "human-in-the-loop AI feedback maps for mathematics assessment and error localisation",
+      "llm_evidence_cn": "面向数学评估的人机协同 AI 反馈图与错误定位",
+      "llm_evidence": "面向数学评估的人机协同 AI 反馈图与错误定位",
+      "canonical_evidence": "面向数学评估的人机协同 AI 反馈图与错误定位",
+      "llm_tldr_en": "Mathematical AI-Feedback Maps combine instructor-designed diagnostic flowcharts with a human-in-the-loop AI pipeline to visualize logical divergence and improve error localisation in engineering mathematics assessment.",
+      "llm_tldr_cn": "工程数学评估中的传统文字反馈难以帮助学生定位逻辑错误。作者提出数学 AI 反馈图，由教师预先定义逻辑分歧点，再通过人在回路 AI 流程为每位学生生成可视化逻辑轨迹。研究考察这种反馈能否提升错误定位、降低外在认知负荷并增强反馈清晰度与可行动性。该工作体现智能数学课堂中的人机协同与学习分析思路，但未涉及形式证明或 Lean 教学。",
+      "llm_tldr": "工程数学评估中的传统文字反馈难以帮助学生定位逻辑错误。作者提出数学 AI 反馈图，由教师预先定义逻辑分歧点，再通过人在回路 AI 流程为每位学生生成可视化逻辑轨迹。研究考察这种反馈能否提升错误定位、降低外在认知负荷并增强反馈清晰度与可行动性。该工作体现智能数学课堂中的人机协同与学习分析思路，但未涉及形式证明或 Lean 教学。",
+      "llm_title_zh": "数学 AI 反馈图：在工程数学评估中可视化专家诊断推理",
+      "llm_motivation_cn": "传统文字反馈难以帮助学生定位数学解题中的逻辑错误并降低认知负荷。",
+      "llm_method_cn": "教师设计诊断流程图，再由人在回路 AI 流程为学生生成可视化逻辑反馈。",
+      "llm_result_cn": "研究评估反馈图对错误定位、认知负荷和反馈可行动性的影响。",
+      "llm_conclusion_cn": "该工作展示智能数学评估中的人机协同，但不涉及形式证明教学。",
+      "llm_tags": [
+        "query:lme"
+      ],
+      "matched_query_tag": "query:lme",
+      "matched_query_text": "Human AI collaboration and learning analytics in future intelligent mathematics classrooms",
+      "matched_requirement_id": "req-10",
+      "selection_source": "fresh_fetch",
+      "quick_tier": "6"
+    }
+  ]
+}

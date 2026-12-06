@@ -1,0 +1,25 @@
+{
+  "date": "20261206",
+  "date_label": "",
+  "generated_at": "2026-12-06 00:35:53 UTC",
+  "recommend_exists": true,
+  "run_count": 1,
+  "papers": [
+    {
+      "paper_id": "2612.05542v1",
+      "route": "202612/06/2612.05542v1-mathematical-ai-feedback-map-making-expert-diagnostic-reasoning-visible-in-engineering-mathematics-assessment",
+      "title": "Mathematical AI-Feedback Map: Making Expert Diagnostic Reasoning Visible in Engineering Mathematics Assessment",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "lme"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "面向数学评估的人机协同 AI 反馈图与错误定位",
+      "first_seen_at": "2026-12-06 00:35:53 UTC",
+      "updated_at": "2026-12-06 00:35:53 UTC"
+    }
+  ]
+}
